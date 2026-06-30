@@ -144,6 +144,7 @@ h1{
     transition:transform .15s, box-shadow .15s;
 }
 
+
 .feature:hover{
     transform:translateY(-4px);
     box-shadow:0 12px 30px rgba(30,136,255,0.15);
@@ -188,6 +189,15 @@ h1{
 
 @media (max-width:768px){
 
+h1{
+    color:#ffffff;
+}
+
+h1:first-line{
+    
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
     body{ overflow:auto; }
 
     main{
@@ -229,21 +239,52 @@ h1{
     .tag{
         font-size:12px;
         padding:8px 12px;
+        color: #262928;
     }
 
     .ask{ width:100%; }
 
-    .features{
-        flex-direction:column;
-        margin-top:25px;
-        gap:12px;
-    }
+/* ==========================
+   모바일 전용 - 기능 카드
+========================== */
+.features{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    margin-top:20px;
+}
 
-    .feature{
-        width:100%;
-        min-width:auto;
-        max-width:100%;
-    }
+.feature{
+    min-width:0;
+    max-width:100%;
+    width:100%;
+
+    padding:14px 10px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    border-radius:14px;
+
+    text-decoration:none;
+}
+
+.feature-icon{
+    font-size:24px;
+    margin-bottom:6px;
+}
+
+/* .feature strong{
+    font-size:14px;
+}
+
+.feature span{
+    font-size:12px;
+} */
 }
 
 @media (min-width:769px) and (max-width:1024px){
@@ -251,4 +292,26 @@ h1{
     .hero{ width:90%; }
     .features{ flex-wrap:wrap; }
     .feature{ width:220px; min-width:auto; }
+}
+@media (max-width:768px){
+
+main{
+    background:transparent;
+}
+
+.hero{
+    background:transparent;
+}
+
+}
+/* ==========================
+   Mobile
+========================== */
+@media (max-width:768px){
+
+    /* AI 부동산 플랫폼 숨김 */
+    .badge{
+        display:none;
+    }
+
 }
