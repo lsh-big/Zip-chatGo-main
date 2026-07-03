@@ -32,16 +32,16 @@ body{
 /* ── header ── */
 
 header{
-    height:80px;
+    height:65px;
     padding:0 60px;
     display:flex;
     align-items:center;
     justify-content:space-between;
 }
 
-.logo img{
-    padding-top: 20px;
-    height:100px;
+/* .logo img{
+    padding-top: 40px;
+    height:150px;
 
 }
 
@@ -54,7 +54,7 @@ nav a{
     text-decoration:none;
     color:var(--dark);
     font-weight:600;
-}
+} */
 @media (max-width:768px){
 
 header{
@@ -304,25 +304,11 @@ transform:translateY(0);
 }
 
 }}
+
+
 /* ===========================
    Mobile Menu
 =========================== */
-
-.menu-btn{
-
-    display:none;
-
-    border:none;
-
-    background:none;
-
-    font-size:34px;
-
-    cursor:pointer;
-
-    color:var(--dark);
-
-}
 
 /* 모바일 */
 
@@ -416,4 +402,222 @@ nav a:hover{
 
 }
 
+}
+/* ===========================
+   집찾GO Premium Header
+=========================== */
+
+.main-header{
+    position:fixed;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1180px,92%);
+    height:72px;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+    border-radius:26px;
+
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.75);
+
+    box-shadow:
+        0 22px 55px rgba(30,136,255,.16),
+        inset 0 1px 0 rgba(255,255,255,.9);
+
+    animation:headerDrop .85s ease forwards;
+
+    transition:.35s ease;
+}
+
+.main-header.scrolled{
+    top:10px;
+    height:62px;
+    background:rgba(255,255,255,.92);
+
+    box-shadow:
+        0 14px 34px rgba(0,0,0,.12),
+        0 0 0 1px rgba(30,136,255,.08);
+}
+
+@keyframes headerDrop{
+    from{
+        opacity:0;
+        transform:translate(-50%,-26px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,0);
+    }
+}
+
+.main-header .logo{
+    display:flex;
+    align-items:center;
+}
+
+.main-header .logo img{
+    height:58px;
+    display:block;
+    padding-top:0;
+    transition:.35s ease;
+}
+
+.main-header .logo:hover img{
+    transform:scale(1.06) rotate(-2deg);
+    filter:drop-shadow(0 8px 14px rgba(30,136,255,.25));
+}
+
+.top-nav{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.top-nav a{
+    position:relative;
+    padding:11px 16px;
+    border-radius:999px;
+
+    color:#344054;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+
+    overflow:hidden;
+    transition:.3s ease;
+}
+
+.top-nav a::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:999px;
+
+    background:linear-gradient(135deg,#1E88FF,#17D4B3);
+
+    opacity:0;
+    transform:scale(.7);
+    transition:.3s ease;
+    z-index:-1;
+}
+
+.top-nav a:hover{
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+.top-nav a:hover::before{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* 햄버거 버튼 */
+.menu-btn{
+    display:none;
+    width:44px;
+    height:44px;
+
+    border:none;
+    border-radius:15px;
+    background:rgba(30,136,255,.12);
+    cursor:pointer;
+}
+
+.menu-btn span{
+    display:block;
+    width:21px;
+    height:2px;
+    margin:5px auto;
+
+    border-radius:999px;
+    background:#1E88FF;
+    transition:.3s ease;
+}
+
+.menu-btn.active span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-btn.active span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+}
+
+/* 모바일 헤더 */
+@media (max-width:768px){
+
+    .main-header{
+        top:12px;
+        width:calc(100% - 28px);
+        height:60px;
+        padding:0 16px;
+        border-radius:21px;
+
+        background:rgba(255,255,255,.16);
+        border:1px solid rgba(255,255,255,.22);
+    }
+
+    .main-header .logo img{
+        height:48px;
+    }
+
+    .menu-btn{
+        display:block;
+        background:rgba(255,255,255,.14);
+    }
+
+    .menu-btn span{
+        background:white;
+    }
+
+    .top-nav{
+        position:absolute;
+        top:74px;
+        right:0;
+
+        width:220px;
+        padding:14px;
+
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:7px;
+
+        border-radius:24px;
+        background:rgba(8,17,32,.92);
+        backdrop-filter:blur(20px);
+        -webkit-backdrop-filter:blur(20px);
+
+        box-shadow:0 22px 46px rgba(0,0,0,.25);
+
+        opacity:0;
+        pointer-events:none;
+        transform:translateY(-14px) scale(.96);
+        transition:.32s ease;
+    }
+
+    .top-nav.active{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(0) scale(1);
+    }
+
+    .top-nav a{
+        padding:13px 16px;
+        font-size:15px;
+        color:white;
+        text-align:left;
+    }
 }
