@@ -752,14 +752,24 @@ body {
     word-break: keep-all;
   }
 }
-.user-menu {
-  display: none;
+/* ===========================
+   Login Menu Control
+=========================== */
+
+/* 기본 상태: 로그인 전 */
+.top-nav .user-menu {
+  display: none !important;
 }
 
-body.login-active .guest-menu {
-  display: none;
+.top-nav .guest-menu {
+  display: flex !important;
 }
 
-body.login-active .user-menu {
-  display: flex;
+/* 로그인 후 */
+body.login-active .top-nav .guest-menu {
+  display: none !important;
+}
+
+body.login-active .top-nav .user-menu {
+  display: flex !important;
 }
