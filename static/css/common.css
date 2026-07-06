@@ -116,7 +116,7 @@ button {
 }
 
 .main-header .logo img {
-  height: 68px;
+  height: 100px;
   display: block;
   padding-top: 0;
   object-fit: contain;
@@ -386,7 +386,7 @@ button {
   }
 
   .main-header .logo img {
-    height: 54px;
+    height: 80px;
   }
 
   .menu-btn {
@@ -467,7 +467,7 @@ button {
   }
 
   .footer-brand img {
-    height: 48px;
+    height: 50px;
   }
 
   .footer-brand strong,
