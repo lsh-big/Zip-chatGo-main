@@ -752,3 +752,14 @@ body {
     word-break: keep-all;
   }
 }
+.user-menu {
+  display: none;
+}
+
+body.login-active .guest-menu {
+  display: none;
+}
+
+body.login-active .user-menu {
+  display: flex;
+}
