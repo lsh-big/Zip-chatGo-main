@@ -42,7 +42,7 @@ body {
 }
 
 .logo img {
-  height: 42px;
+  height: 100px;
   display: block;
 }
 
@@ -588,7 +588,7 @@ body {
 .trend-footer {
   width: min(1500px, 92%);
   margin: 0 auto 34px;
-  padding: 28px 32px 20px;
+  padding: 28px 30px 20px;
 
   border-radius: 32px;
   background: linear-gradient(135deg, #0F172A, #172033);
@@ -614,7 +614,7 @@ body {
 }
 
 .footer-brand img {
-  height: 54px;
+  height: 100px;
   display: block;
   filter: drop-shadow(0 8px 18px rgba(23, 212, 179, 0.22));
 }
