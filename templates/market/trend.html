@@ -32,13 +32,15 @@
     <a target="_blank" rel="noopener noreferrer" href="/templates/member/signup.html">
       <i class="ti ti-user-plus"></i> 회원가입
     </a>
-
+    <a class="user-menu" target="_blank" rel="noopener noreferrer" href="/templates/favorite/favorite.html">
+    <i class="ti ti-heart"></i> 관심매물
+    </a>
     <a target="_blank" rel="noopener noreferrer" href="/templates/support/contact.html">
       <i class="ti ti-headset"></i> 고객센터
     </a>
 
-    <a target="_blank" rel="noopener noreferrer" href="/templates/property/register.html">
-      <i class="ti ti-home-plus"></i> 매물등록
+    <!-- <a target="_blank" rel="noopener noreferrer" href="/templates/property/register.html">
+      <i class="ti ti-home-plus"></i> 매물등록 -->
     </a>
   </nav>
 </header>
@@ -66,47 +68,51 @@
 
   <section class="trend-summary">
 
-    <article class="summary-card">
-      <div class="summary-icon">
-        <i class="ti ti-building-skyscraper"></i>
-      </div>
-      <h3>매매가격</h3>
-      <strong>보합세</strong>
-      <p>일부 인기 지역을 중심으로 가격 흐름이 유지되고 있어요.</p>
-    </article>
+  <a href="/templates/market/sale.html" class="summary-card link-card">
+    <div class="summary-icon">
+      <i class="ti ti-building-skyscraper"></i>
+    </div>
+    <h3>매매가격</h3>
+    <strong>보합세</strong>
+    <p>일부 인기 지역을 중심으로 가격 흐름이 유지되고 있어요.</p>
+    <span class="card-more">자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
 
-    <article class="summary-card">
-      <div class="summary-icon">
-        <i class="ti ti-home-dollar"></i>
-      </div>
-      <h3>전세시장</h3>
-      <strong>수요 증가</strong>
-      <p>직주근접 지역과 학군 지역의 전세 관심도가 높아지고 있어요.</p>
-    </article>
+  <a href="/templates/market/jeonse.html" class="summary-card link-card">
+    <div class="summary-icon">
+      <i class="ti ti-home-dollar"></i>
+    </div>
+    <h3>전세시장</h3>
+    <strong>수요 증가</strong>
+    <p>직주근접 지역과 학군 지역의 전세 관심도가 높아지고 있어요.</p>
+    <span class="card-more">자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
 
-    <article class="summary-card">
-      <div class="summary-icon">
-        <i class="ti ti-chart-bar"></i>
-      </div>
-      <h3>거래량</h3>
-      <strong>관망세</strong>
-      <p>금리와 가격 부담으로 거래 결정까지 시간이 길어지는 분위기예요.</p>
-    </article>
+  <a href="/templates/market/volume.html" class="summary-card link-card">
+    <div class="summary-icon">
+      <i class="ti ti-chart-bar"></i>
+    </div>
+    <h3>거래량</h3>
+    <strong>관망세</strong>
+    <p>금리와 가격 부담으로 거래 결정까지 시간이 길어지는 분위기예요.</p>
+    <span class="card-more">자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
 
-    <article class="summary-card">
-      <div class="summary-icon">
-        <i class="ti ti-map-pin-star"></i>
-      </div>
-      <h3>관심지역</h3>
-      <strong>광교 · 판교</strong>
-      <p>교통과 생활 인프라가 좋은 지역에 관심이 집중되고 있어요.</p>
-    </article>
+  <a href="/templates/market/region.html" class="summary-card link-card">
+    <div class="summary-icon">
+      <i class="ti ti-map-pin-star"></i>
+    </div>
+    <h3>관심지역</h3>
+    <strong>광교 · 판교</strong>
+    <p>교통과 생활 인프라가 좋은 지역에 관심이 집중되고 있어요.</p>
+    <span class="card-more">자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
 
-  </section>
+</section>
 
   <section class="trend-content">
 
-    <article class="trend-panel ai-panel">
+    <a href="/templates/market/ai-report.html" class="trend-panel ai-panel link-panel">
       <div>
         <p class="panel-label">AI 시장 분석</p>
         <h2>오늘의 부동산 흐름</h2>
@@ -122,7 +128,7 @@
         <span><i class="ti ti-check"></i> 전세 수요 일부 증가</span>
         <span><i class="ti ti-check"></i> 교통 호재 지역 관심 상승</span>
       </div>
-    </article>
+    </a>
 
     <article class="trend-panel">
       <p class="panel-label">지역별 동향</p>
@@ -160,24 +166,29 @@
     </div>
 
     <div class="issue-grid">
-      <article>
-        <i class="ti ti-percentage"></i>
-        <h3>금리 영향</h3>
-        <p>대출 부담이 매수 결정에 영향을 주고 있어요.</p>
-      </article>
 
-      <article>
-        <i class="ti ti-train"></i>
-        <h3>교통 호재</h3>
-        <p>역세권과 신규 교통망 예정 지역의 관심이 높아요.</p>
-      </article>
+  <a href="/templates/market/rate.html" class="issue-card-link">
+    <i class="ti ti-percentage"></i>
+    <h3>금리 영향</h3>
+    <p>대출 부담이 매수 결정에 영향을 주고 있어요.</p>
+    <span>자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
 
-      <article>
-        <i class="ti ti-school"></i>
-        <h3>학군 수요</h3>
-        <p>학군과 생활권을 함께 보는 실거주 수요가 많아요.</p>
-      </article>
-    </div>
+  <a href="/templates/market/traffic.html" class="issue-card-link">
+    <i class="ti ti-train"></i>
+    <h3>교통 호재</h3>
+    <p>역세권과 신규 교통망 예정 지역의 관심이 높아요.</p>
+    <span>자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
+
+  <a href="/templates/market/school.html" class="issue-card-link">
+    <i class="ti ti-school"></i>
+    <h3>학군 수요</h3>
+    <p>학군과 생활권을 함께 보는 실거주 수요가 많아요.</p>
+    <span>자세히 보기 <i class="ti ti-arrow-right"></i></span>
+  </a>
+
+</div>
   </section>
 
 </main>

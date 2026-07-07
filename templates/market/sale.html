@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>매매가격 상세 | 집찾GO</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/css/common.css">
+  <link rel="stylesheet" href="/static/css/market-detail.css">
+  <link rel="stylesheet" href="/static/css/trend.css">
+</head>
+
+<body>
+
+<header class="main-header" id="mainHeader">
+  <a href="/index.html" class="logo">
+    <img src="/static/images/logo.png" alt="집찾GO">
+  </a>
+
+  <button class="menu-btn" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="top-nav" id="mobileNav">
+    <a href="/templates/member/login.html"><i class="ti ti-login"></i> 로그인</a>
+    <a href="/templates/member/signup.html"><i class="ti ti-user-plus"></i> 회원가입</a>
+    <a href="/templates/support/contact.html"><i class="ti ti-headset"></i> 고객센터</a>
+    <a href="/templates/market/trend.html"><i class="ti ti-chart-line"></i> 시장동향</a>
+    <a href="/templates/property/favorite.html"><i class="ti ti-heart"></i> 관심매물</a>
+  </nav>
+</header>
+
+<main class="market-detail-page">
+
+  <section class="detail-hero">
+    <p class="detail-badge">
+      <i class="ti ti-building-skyscraper"></i>
+      매매가격 분석
+    </p>
+
+    <h1>
+      매매가격 흐름을<br>
+      <span>쉽게 확인하세요</span>
+    </h1>
+
+    <p>주요 지역의 가격 흐름과 실거주 수요 변화를 정리해 매수 판단에 필요한 정보를 제공합니다.</p>
+  </section>
+
+  <section class="detail-layout">
+
+    <article class="detail-panel">
+      <h2>현재 매매시장의 분위기</h2>
+      <p>최근 매매시장은 급격한 상승보다는 지역별 차이가 뚜렷한 흐름으로 볼 수 있습니다. 생활 인프라가 좋고 출퇴근이 편한 지역은 관심이 유지되지만, 가격 부담이 큰 지역은 매수 결정을 미루는 분위기도 함께 나타납니다.</p>
+        <p>집찾GO에서는 단순 가격보다 실거주 만족도, 이동 편의성, 주변 환경을 함께 비교하는 방향으로 매매시장을 바라보는 구성이 좋습니다.</p>
+
+      <ul class="point-list">
+        <li><i class="ti ti-check"></i><span>가격만 보기보다 출퇴근 시간, 학군, 주변 인프라를 함께 판단하는 것이 중요합니다.</span></li>
+        <li><i class="ti ti-check"></i><span>신축 선호 지역과 역세권은 상대적으로 관심이 꾸준한 편입니다.</span></li>
+        <li><i class="ti ti-check"></i><span>대출 부담이 있는 사용자를 위해 예산별 추천 기능과 연결하면 좋습니다.</span></li>
+      </ul>
+    </article>
+
+    <aside class="side-card">
+      <h3>추천 화면 구성</h3>
+
+      <div class="side-list">
+          <div>
+            <strong>예산별 필터</strong>
+            <span>2억대, 3억대, 5억대 등 사용자가 바로 비교할 수 있게 구성</span>
+          </div>
+          <div>
+            <strong>지역별 비교</strong>
+            <span>광교, 수지, 판교, 동탄 등 인기 지역을 카드형으로 비교</span>
+          </div>
+          <div>
+            <strong>AI 추천 연결</strong>
+            <span>사용자 조건 입력 후 매매 가능 지역을 추천하는 흐름</span>
+          </div>
+      </div>
+    </aside>
+
+  </section>
+
+  <section class="detail-panel">
+    <h2>핵심 지표 요약</h2>
+
+    <div class="data-grid">
+      <article class="data-card">
+        <span>가격 흐름</span>
+        <strong>보합</strong>
+        <p>일부 인기 지역은 유지, 외곽 지역은 관망 분위기가 나타납니다.</p>
+      </article>
+      <article class="data-card">
+        <span>수요 성격</span>
+        <strong>실거주</strong>
+        <p>투자보다 실제 거주 목적의 문의가 더 자연스럽습니다.</p>
+      </article>
+      <article class="data-card">
+        <span>체크 포인트</span>
+        <strong>예산</strong>
+        <p>대출 가능 금액과 월 부담액을 함께 계산하는 기능이 필요합니다.</p>
+      </article>
+    </div>
+
+    <div class="notice-box">
+      이 페이지는 집찾GO 프로젝트용 시장동향 상세 화면입니다. 실제 서비스에서는 국토교통부, 한국부동산원, KB부동산 등 외부 데이터와 연결해 수치를 자동 업데이트할 수 있습니다.
+    </div>
+  </section>
+
+
+
+  <section class="report-nav-section">
+    <div class="report-nav-title">
+      <p class="panel-label">다른 리포트 보기</p>
+      <h2>시장동향 상세 리포트</h2>
+      <p>관심 있는 항목을 선택하면 관련 상세 페이지로 바로 이동합니다.</p>
+    </div>
+
+    <div class="report-nav-grid">
+      <a href="/templates/market/jeonse.html" class="report-nav-card">
+        <i class="ti ti-home-dollar"></i>
+        <strong>전세시장</strong>
+        <span>전세 수요 변화와 실거주 체크 포인트</span>
+      </a>
+      <a href="/templates/market/volume.html" class="report-nav-card">
+        <i class="ti ti-chart-bar"></i>
+        <strong>거래량</strong>
+        <span>거래량 변화와 관망세 흐름 분석</span>
+      </a>
+      <a href="/templates/market/region.html" class="report-nav-card">
+        <i class="ti ti-map-pin-star"></i>
+        <strong>관심지역</strong>
+        <span>광교·수지·판교·동탄 지역별 특징</span>
+      </a>
+      <a href="/templates/market/ai-report.html" class="report-nav-card">
+        <i class="ti ti-message-chatbot"></i>
+        <strong>AI 시장 분석</strong>
+        <span>AI 관점에서 정리한 오늘의 시장 흐름</span>
+      </a>
+      <a href="/templates/market/rate.html" class="report-nav-card">
+        <i class="ti ti-percentage"></i>
+        <strong>금리 영향</strong>
+        <span>대출 부담과 매수 심리 변화</span>
+      </a>
+      <a href="/templates/market/traffic.html" class="report-nav-card">
+        <i class="ti ti-train"></i>
+        <strong>교통 호재</strong>
+        <span>역세권과 신규 교통망 관심 지역</span>
+      </a>
+      <a href="/templates/market/school.html" class="report-nav-card">
+        <i class="ti ti-school"></i>
+        <strong>학군 수요</strong>
+        <span>학군과 생활권 중심의 실거주 수요</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="detail-actions">
+    <a href="/templates/market/trend.html" class="detail-btn ghost">
+      <i class="ti ti-arrow-left"></i>
+      목록으로 돌아가기
+    </a>
+
+    <a href="/index.html" class="detail-btn primary">
+      <i class="ti ti-home"></i>
+      메인으로 이동
+    </a>
+  </div>
+
+</main>
+
+<footer class="trend-footer">
+
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a href="/index.html">
+        <img src="/static/images/logo.png" alt="집찾GO">
+      </a>
+
+      <div>
+        <h2>집찾GO</h2>
+        <p>AI가 조건에 맞는 집을 더 쉽고 빠르게 찾아드립니다.</p>
+      </div>
+    </div>
+
+    <div class="footer-menu">
+      <a href="/index.html">홈</a>
+      <a href="/templates/property/map.html">지도</a>
+      <a href="/templates/property/register.html">매물등록</a>
+      <a href="/templates/property/local.html">회사 서비스</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      집찾GO | AI 부동산 추천 플랫폼
+      <span>대표: 홍길동</span>
+      <span>사업자등록번호: 111-00-005544</span>
+      <span>이메일: jipchatgo@email.com</span>
+    </p>
+
+    <p>
+      Copyright © 2026 집찾GO. All rights reserved.
+    </p>
+  </div>
+
+</footer>
+
+<script src="/static/js/common.js"></script>
+</body>
+</html>
