@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>회원가입 | 집찾GO</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/css/common.css">
+  <link rel="stylesheet" href="/static/css/member.css">
+</head>
+
+<body>
+
+<header class="main-header" id="mainHeader">
+  <a href="/index.html" class="logo">
+    <img src="/static/images/logo.png" alt="집찾GO">
+  </a>
+
+  <button class="menu-btn" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="top-nav" id="mobileNav">
+    <a href="/templates/member/login.html">
+      <i class="ti ti-login"></i> 로그인
+    </a>
+
+    <a href="/templates/member/signup.html" class="active">
+      <i class="ti ti-user-plus"></i> 회원가입
+    </a>
+
+    <a href="/templates/support/contact.html">
+      <i class="ti ti-headset"></i> 고객센터
+    </a>
+
+    <a href="/templates/market/trend.html">
+      <i class="ti ti-chart-line"></i> 시장동향
+    </a>
+
+    <a href="/templates/property/favorite.html">
+      <i class="ti ti-heart"></i> 관심매물
+    </a>
+  </nav>
+</header>
+
+<main class="member-page">
+
+  <section class="member-card">
+
+    <div class="member-title">
+      <span class="member-badge">
+        <i class="ti ti-home-heart"></i>
+        집찾GO 회원가입
+      </span>
+
+      <h1>
+        나에게 맞는 집을<br>
+        <strong>더 쉽게 찾아보세요</strong>
+      </h1>
+
+      <p>
+        회원가입 후 관심매물 저장, 맞춤 추천, 시장동향 확인 기능을 사용할 수 있습니다.
+      </p>
+    </div>
+
+    <form class="member-form" id="signupForm">
+
+      <div class="input-group">
+        <label for="userName">이름</label>
+        <div class="input-box">
+          <i class="ti ti-user"></i>
+          <input type="text" id="userName" placeholder="이름을 입력하세요">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userId">아이디</label>
+        <div class="input-box">
+          <i class="ti ti-id"></i>
+          <input type="text" id="userId" placeholder="아이디를 입력하세요">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userPassword">비밀번호</label>
+        <div class="input-box">
+          <i class="ti ti-lock"></i>
+          <input type="password" id="userPassword" placeholder="비밀번호를 입력하세요">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userPasswordCheck">비밀번호 확인</label>
+        <div class="input-box">
+          <i class="ti ti-lock-check"></i>
+          <input type="password" id="userPasswordCheck" placeholder="비밀번호를 다시 입력하세요">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userPhone">휴대폰 번호</label>
+        <div class="input-box">
+          <i class="ti ti-device-mobile"></i>
+          <input type="tel" id="userPhone" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userEmail">이메일</label>
+        <div class="input-box">
+          <i class="ti ti-mail"></i>
+          <input type="email" id="userEmail" placeholder="example@email.com">
+        </div>
+      </div>
+
+      <button type="submit" class="member-btn">
+        회원가입 하기
+      </button>
+
+      <p class="member-message" id="signupMessage"></p>
+
+      <p class="member-link">
+        이미 계정이 있으신가요?
+        <a href="/templates/member/login.html">로그인</a>
+      </p>
+
+    </form>
+
+  </section>
+
+</main>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/member.js"></script>
+</body>
+</html>
