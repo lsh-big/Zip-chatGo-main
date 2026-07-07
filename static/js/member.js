@@ -8,14 +8,70 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signupForm");
   const loginForm = document.getElementById("loginForm");
 
+  /* 회원가입 화면 자동입력 제거 */
   if (signupForm) {
+    clearSignupForm();
+
+    setTimeout(clearSignupForm, 100);
+    setTimeout(clearSignupForm, 500);
+
     signupForm.addEventListener("submit", handleSignup);
   }
 
+  /* 로그인 화면 자동입력 제거 */
   if (loginForm) {
+    clearLoginForm();
+
+    setTimeout(clearLoginForm, 100);
+    setTimeout(clearLoginForm, 500);
+
     loginForm.addEventListener("submit", handleLogin);
   }
 });
+
+/* ==========================
+   회원가입 입력값 초기화
+========================== */
+
+function clearSignupForm() {
+  const signupForm = document.getElementById("signupForm");
+
+  if (signupForm) {
+    signupForm.reset();
+  }
+
+  const userName = document.getElementById("userName");
+  const userId = document.getElementById("userId");
+  const userPassword = document.getElementById("userPassword");
+  const userPasswordCheck = document.getElementById("userPasswordCheck");
+  const userPhone = document.getElementById("userPhone");
+  const userEmail = document.getElementById("userEmail");
+
+  if (userName) userName.value = "";
+  if (userId) userId.value = "";
+  if (userPassword) userPassword.value = "";
+  if (userPasswordCheck) userPasswordCheck.value = "";
+  if (userPhone) userPhone.value = "";
+  if (userEmail) userEmail.value = "";
+}
+
+/* ==========================
+   로그인 입력값 초기화
+========================== */
+
+function clearLoginForm() {
+  const loginForm = document.getElementById("loginForm");
+
+  if (loginForm) {
+    loginForm.reset();
+  }
+
+  const loginId = document.getElementById("loginId");
+  const loginPassword = document.getElementById("loginPassword");
+
+  if (loginId) loginId.value = "";
+  if (loginPassword) loginPassword.value = "";
+}
 
 /* ==========================
    회원가입
@@ -84,7 +140,7 @@ function handleSignup(e) {
 
   showMessage(message, "회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.", "success");
 
-  signupForm.reset();
+  clearSignupForm();
 
   setTimeout(() => {
     location.href = "/templates/member/login.html";
@@ -100,7 +156,8 @@ function handleLogin(e) {
 
   const loginId = document.getElementById("loginId").value.trim();
   const loginPassword = document.getElementById("loginPassword").value.trim();
-  const rememberLogin = document.getElementById("rememberLogin").checked;
+  const rememberLoginEl = document.getElementById("rememberLogin");
+  const rememberLogin = rememberLoginEl ? rememberLoginEl.checked : false;
   const message = document.getElementById("loginMessage");
 
   message.className = "member-message";
@@ -133,6 +190,8 @@ function handleLogin(e) {
   localStorage.setItem("jipchatgoLoginUser", JSON.stringify(loginUser));
 
   showMessage(message, `${foundUser.name}님, 로그인되었습니다.`, "success");
+
+  clearLoginForm();
 
   setTimeout(() => {
     location.href = "/index.html";

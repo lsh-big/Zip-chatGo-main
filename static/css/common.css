@@ -507,3 +507,44 @@ button {
     display: none;
   }
 }
+/* ===========================
+   공통 로그인 메뉴 제어
+=========================== */
+
+.top-nav .user-menu {
+  display: none !important;
+}
+
+.top-nav .guest-menu {
+  display: flex !important;
+}
+
+body.login-active .top-nav .guest-menu {
+  display: none !important;
+}
+
+body.login-active .top-nav .user-menu {
+  display: flex !important;
+}
+
+.top-nav .logout-btn,
+.top-nav .logout-link {
+  color: white !important;
+  background: var(--gradient-main);
+  box-shadow: 0 10px 24px rgba(30, 136, 255, 0.22);
+}
+
+.top-nav .logout-btn i,
+.top-nav .logout-link i {
+  color: white !important;
+}
+
+.top-nav .logout-btn:hover,
+.top-nav .logout-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(30, 136, 255, 0.32);
+}
+
+body.nav-open {
+  overflow: hidden;
+}

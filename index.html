@@ -26,28 +26,27 @@
 <nav class="top-nav" id="mobileNav">
 
   <!-- 로그인 전 메뉴 -->
-  <a class="guest-menu" target="_blank" rel="noopener noreferrer" href="/templates/member/login.html">
+  <a class="guest-menu" href="/templates/member/login.html">
     <i class="ti ti-login"></i> 로그인
   </a>
 
-  <a class="guest-menu" target="_blank" rel="noopener noreferrer" href="/templates/member/singup.html">
+  <a class="guest-menu" href="/templates/member/signup.html">
     <i class="ti ti-user-plus"></i> 회원가입
   </a>
-    <a target="_blank" rel="noopener noreferrer" href="/templates/favorite/favorite.html">
-    <i class="ti ti-heart"></i> 관심매물
-  </a>
+  
 
-  <!-- 로그인 후 메뉴 -->
-  <a class="user-menu logout-btn" href="#">
-    <i class="ti ti-logout"></i> 로그아웃
-  </a>
-
-  <a target="_blank" rel="noopener noreferrer" href="/templates/support/contact.html">
+  <!-- 공통 메뉴 -->
+  <a href="/templates/support/contact.html">
     <i class="ti ti-headset"></i> 고객센터
   </a>
 
-  <a class="user-menu" target="_blank" rel="noopener noreferrer" href="/templates/favorite/favorite.html">
+  <!-- 로그인 후 메뉴 -->
+  <a class="user-menu" href="/templates/favorite/favorite.html">
     <i class="ti ti-heart"></i> 관심매물
+  </a>
+
+  <a class="user-menu logout-btn" href="#">
+    <i class="ti ti-logout"></i> 로그아웃
   </a>
 
 </nav>
@@ -133,6 +132,7 @@
 
 </main>
 
+<script src="/static/js/common.js"></script>
 <script src="/static/js/main.js"></script>
 </body>
 </html>

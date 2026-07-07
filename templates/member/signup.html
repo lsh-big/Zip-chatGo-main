@@ -25,25 +25,30 @@
   </button>
 
   <nav class="top-nav" id="mobileNav">
-    <a href="/templates/member/login.html">
-      <i class="ti ti-login"></i> 로그인
-    </a>
+    <!-- 로그인 전 메뉴 -->
+  <a class="guest-menu" href="/templates/member/login.html">
+    <i class="ti ti-login"></i> 로그인
+  </a>
 
-    <a href="/templates/member/signup.html" class="active">
-      <i class="ti ti-user-plus"></i> 회원가입
-    </a>
+  <a class="guest-menu" href="/templates/member/signup.html">
+    <i class="ti ti-user-plus"></i> 회원가입
+  </a>
 
-    <a href="/templates/support/contact.html">
-      <i class="ti ti-headset"></i> 고객센터
-    </a>
+  <!-- 공통 메뉴 -->
+  <a href="/templates/support/contact.html">
+    <i class="ti ti-headset"></i> 고객센터
+  </a>
 
-    <a href="/templates/market/trend.html">
-      <i class="ti ti-chart-line"></i> 시장동향
-    </a>
+ 
 
-    <a href="/templates/property/favorite.html">
-      <i class="ti ti-heart"></i> 관심매물
-    </a>
+  <!-- 로그인 후 메뉴 -->
+  <a class="user-menu" href="/templates/favorite/favorite.html">
+    <i class="ti ti-heart"></i> 관심매물
+  </a>
+
+  <a class="user-menu logout-btn" href="#">
+    <i class="ti ti-logout"></i> 로그아웃
+  </a>
   </nav>
 </header>
 
@@ -67,13 +72,13 @@
       </p>
     </div>
 
-    <form class="member-form" id="signupForm">
+    <form class="member-form" id="signupForm" autocomplete="off">
 
       <div class="input-group">
         <label for="userName">이름</label>
         <div class="input-box">
           <i class="ti ti-user"></i>
-          <input type="text" id="userName" placeholder="이름을 입력하세요">
+          <input type="text" id="userName" placeholder="이름을 입력하세요" autocomplete="off">
         </div>
       </div>
 
@@ -81,7 +86,7 @@
         <label for="userId">아이디</label>
         <div class="input-box">
           <i class="ti ti-id"></i>
-          <input type="text" id="userId" placeholder="아이디를 입력하세요">
+          <input type="text" id="userId" placeholder="아이디를 입력하세요" autocomplete="off">
         </div>
       </div>
 
@@ -89,7 +94,7 @@
         <label for="userPassword">비밀번호</label>
         <div class="input-box">
           <i class="ti ti-lock"></i>
-          <input type="password" id="userPassword" placeholder="비밀번호를 입력하세요">
+          <input type="password" id="userPassword" placeholder="비밀번호를 입력하세요" autocomplete="new-password">
         </div>
       </div>
 
@@ -97,7 +102,7 @@
         <label for="userPasswordCheck">비밀번호 확인</label>
         <div class="input-box">
           <i class="ti ti-lock-check"></i>
-          <input type="password" id="userPasswordCheck" placeholder="비밀번호를 다시 입력하세요">
+          <input type="password" id="userPasswordCheck" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
         </div>
       </div>
 
@@ -105,7 +110,7 @@
         <label for="userPhone">휴대폰 번호</label>
         <div class="input-box">
           <i class="ti ti-device-mobile"></i>
-          <input type="tel" id="userPhone" placeholder="010-0000-0000">
+          <input type="tel" id="userPhone" placeholder="010-0000-0000" autocomplete="off">
         </div>
       </div>
 
@@ -113,7 +118,7 @@
         <label for="userEmail">이메일</label>
         <div class="input-box">
           <i class="ti ti-mail"></i>
-          <input type="email" id="userEmail" placeholder="example@email.com">
+          <input type="email" id="userEmail" placeholder="example@email.com" autocomplete="off">
         </div>
       </div>
 
