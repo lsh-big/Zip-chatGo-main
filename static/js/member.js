@@ -7,6 +7,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signupForm");
   const loginForm = document.getElementById("loginForm");
+  const guestLoginBtn = document.getElementById("guestLoginBtn");
 
   /* 회원가입 화면 자동입력 제거 */
   if (signupForm) {
@@ -27,7 +28,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loginForm.addEventListener("submit", handleLogin);
   }
+
+  if (guestLoginBtn) {
+    guestLoginBtn.addEventListener("click", handleGuestLogin);
+  }
 });
+
+/* ==========================
+   학교 시연용 게스트 로그인
+========================== */
+
+function handleGuestLogin() {
+  const guestLoginBtn = document.getElementById("guestLoginBtn");
+  const message = document.getElementById("loginMessage");
+  const loginUser = {
+    name: "시연 게스트",
+    userId: "school-demo-guest",
+    email: "demo@jipchatgo.com",
+    isGuest: true,
+    loginAt: new Date().toISOString(),
+    rememberLogin: false
+  };
+
+  localStorage.setItem("jipchatgoLoginUser", JSON.stringify(loginUser));
+  guestLoginBtn.disabled = true;
+  guestLoginBtn.innerHTML = '<i class="ti ti-loader-2"></i> 게스트로 로그인 중...';
+  showMessage(message, "시연용 게스트 계정으로 로그인되었습니다.", "success");
+
+  setTimeout(() => {
+    location.href = "/index.html";
+  }, 600);
+}
 
 /* ==========================
    회원가입 입력값 초기화

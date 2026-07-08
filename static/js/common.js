@@ -34,9 +34,11 @@ function initMobileMenu() {
   if (!menuBtn || !mobileNav) return;
 
   menuBtn.addEventListener("click", () => {
-    menuBtn.classList.toggle("active");
-    mobileNav.classList.toggle("active");
-    document.body.classList.toggle("nav-open");
+    const isOpen = mobileNav.classList.toggle("active");
+    menuBtn.classList.toggle("active", isOpen);
+    document.body.classList.toggle("nav-open", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
   });
 
   document.querySelectorAll(".top-nav a").forEach(link => {
@@ -44,6 +46,8 @@ function initMobileMenu() {
       menuBtn.classList.remove("active");
       mobileNav.classList.remove("active");
       document.body.classList.remove("nav-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "메뉴 열기");
     });
   });
 }

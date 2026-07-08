@@ -284,16 +284,6 @@
   font-size: 15px;
 }
 
-.detail-footer {
-  width: min(1180px, 92%);
-  margin: 20px auto 40px;
-  padding: 24px 0 0;
-  border-top: 1px solid #E2E8F0;
-  color: #64748B;
-  font-size: 14px;
-  text-align: center;
-}
-
 @media (max-width: 900px) {
   .detail-layout {
     grid-template-columns: 1fr;

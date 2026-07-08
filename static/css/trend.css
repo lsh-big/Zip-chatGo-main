@@ -841,3 +841,38 @@ body {
     transform: none;
   }
 }
+/* ==========================
+   지역별 동향 링크 패널
+========================== */
+
+.region-flow-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: .3s ease;
+}
+
+.region-flow-link:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(30, 136, 255, .16);
+}
+
+.region-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: #1E88FF;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.region-more i {
+  transition: .25s;
+}
+
+.region-flow-link:hover .region-more i {
+  transform: translateX(4px);
+}

@@ -1,237 +1,88 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>매매가격 상세 | 집찾GO</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>매매가격 실시간 비교 | 집찾GO</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/static/css/common.css">
-  <link rel="stylesheet" href="/static/css/market-detail.css">
-  <link rel="stylesheet" href="/static/css/trend.css">
+  <link rel="stylesheet" href="/static/css/sale.css">
 </head>
-
 <body>
-
 <header class="main-header" id="mainHeader">
-  <a href="/index.html" class="logo">
-    <img src="/static/images/logo.png" alt="집찾GO">
-  </a>
-
-  <button class="menu-btn" id="menuBtn">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-<nav class="top-nav" id="mobileNav">
-
-  <!-- 로그인 전 메뉴 -->
-  <a class="guest-menu" href="/templates/member/login.html">
-    <i class="ti ti-login"></i> 로그인
-  </a>
-
-  <a class="guest-menu" href="/templates/member/signup.html">
-    <i class="ti ti-user-plus"></i> 회원가입
-  </a>
-
-  <!-- 공통 메뉴 -->
-  <a href="/templates/support/contact.html">
-    <i class="ti ti-headset"></i> 고객센터
-  </a>
-
-
-  <!-- 로그인 후 메뉴 -->
-  <a class="user-menu" href="/templates/favorite/favorite.html">
-    <i class="ti ti-heart"></i> 관심매물
-  </a>
-
-  <a class="user-menu logout-btn" href="#">
-    <i class="ti ti-logout"></i> 로그아웃
-  </a>
-
-</nav>
+  <a href="/index.html" class="logo"><img src="/static/images/logo.png" alt="집찾GO"></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="top-nav" id="mobileNav">
+    <a class="guest-menu" href="/templates/member/login.html"><i class="ti ti-login"></i> 로그인</a>
+    <a class="guest-menu" href="/templates/member/signup.html"><i class="ti ti-user-plus"></i> 회원가입</a>
+    <a href="/templates/support/contact.html"><i class="ti ti-headset"></i> 고객센터</a>
+    <a class="user-menu" href="/templates/favorite/favorite.html"><i class="ti ti-heart"></i> 관심매물</a>
+    <a class="user-menu logout-btn" href="#"><i class="ti ti-logout"></i> 로그아웃</a>
+  </nav>
 </header>
 
-<main class="market-detail-page">
-
-  <section class="detail-hero">
-    <p class="detail-badge">
-      <i class="ti ti-building-skyscraper"></i>
-      매매가격 분석
-    </p>
-
-    <h1>
-      매매가격 흐름을<br>
-      <span>쉽게 확인하세요</span>
-    </h1>
-
-    <p>주요 지역의 가격 흐름과 실거주 수요 변화를 정리해 매수 판단에 필요한 정보를 제공합니다.</p>
+<main class="sale-page">
+  <section class="sale-hero">
+    <div>
+      <span class="live-badge"><i></i> LIVE DEMO · 매매 실거래 비교</span>
+      <h1>지역별 아파트 매매가격을<br><strong>한눈에 비교하세요</strong></h1>
+      <p>관심 지역의 평균 매매가와 3.3㎡당 가격, 거래량, 최근 실거래를 빠르게 비교할 수 있습니다.</p>
+    </div>
+    <div class="update-state"><i class="ti ti-refresh"></i><span>마지막 갱신<strong id="updatedAt">--:--:--</strong></span></div>
   </section>
 
-  <section class="detail-layout">
+  <section class="compare-filter" aria-label="비교 조건">
+    <label><span>기준 지역</span><select id="baseRegion"></select></label>
+    <label><span>비교 지역</span><select id="compareRegion"></select></label>
+    <label><span>전용면적</span><select id="areaFilter"><option value="all">전체 면적</option><option value="59">59㎡</option><option value="84" selected>84㎡</option><option value="114">114㎡</option></select></label>
+    <label><span>조회 기간</span><select id="periodFilter"><option value="6">최근 6개월</option><option value="12" selected>최근 1년</option><option value="24">최근 2년</option></select></label>
+    <button id="compareBtn" type="button"><i class="ti ti-arrows-exchange"></i> 비교하기</button>
+  </section>
 
-    <article class="detail-panel">
-      <h2>현재 매매시장의 분위기</h2>
-      <p>최근 매매시장은 급격한 상승보다는 지역별 차이가 뚜렷한 흐름으로 볼 수 있습니다. 생활 인프라가 좋고 출퇴근이 편한 지역은 관심이 유지되지만, 가격 부담이 큰 지역은 매수 결정을 미루는 분위기도 함께 나타납니다.</p>
-        <p>집찾GO에서는 단순 가격보다 실거주 만족도, 이동 편의성, 주변 환경을 함께 비교하는 방향으로 매매시장을 바라보는 구성이 좋습니다.</p>
+  <div class="data-notice"><i class="ti ti-info-circle"></i><span>학교 시연을 위한 샘플 데이터입니다. 실제 서비스에서는 국토교통부 실거래가 API와 연동됩니다.</span></div>
 
-      <ul class="point-list">
-        <li><i class="ti ti-check"></i><span>가격만 보기보다 출퇴근 시간, 학군, 주변 인프라를 함께 판단하는 것이 중요합니다.</span></li>
-        <li><i class="ti ti-check"></i><span>신축 선호 지역과 역세권은 상대적으로 관심이 꾸준한 편입니다.</span></li>
-        <li><i class="ti ti-check"></i><span>대출 부담이 있는 사용자를 위해 예산별 추천 기능과 연결하면 좋습니다.</span></li>
-      </ul>
+  <section class="metric-grid" aria-label="핵심 매매 지표">
+    <article><div class="metric-head"><span>평균 매매가</span><i class="ti ti-building"></i></div><strong id="averagePrice">-</strong><p id="averageChange">-</p></article>
+    <article><div class="metric-head"><span>3.3㎡당 가격</span><i class="ti ti-ruler-measure"></i></div><strong id="pricePerPyeong">-</strong><p id="pyeongDiff">-</p></article>
+    <article><div class="metric-head"><span>최근 거래량</span><i class="ti ti-chart-bar"></i></div><strong id="tradeVolume">-</strong><p id="volumeChange">-</p></article>
+    <article><div class="metric-head"><span>지역 가격 차이</span><i class="ti ti-arrows-diff"></i></div><strong id="priceGap">-</strong><p id="gapDescription">-</p></article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="dashboard-card chart-card">
+      <div class="card-heading"><div><span>PRICE TREND</span><h2>평균 매매가격 추이</h2></div><div class="chart-legend"><span><i class="base-dot"></i><b id="baseLegend">-</b></span><span><i class="compare-dot"></i><b id="compareLegend">-</b></span></div></div>
+      <div class="chart-wrap"><svg id="priceChart" role="img" aria-label="지역별 평균 매매가격 추이 차트"></svg><div id="chartTooltip" class="chart-tooltip"></div></div>
     </article>
 
-    <aside class="side-card">
-      <h3>추천 화면 구성</h3>
-
-      <div class="side-list">
-          <div>
-            <strong>예산별 필터</strong>
-            <span>2억대, 3억대, 5억대 등 사용자가 바로 비교할 수 있게 구성</span>
-          </div>
-          <div>
-            <strong>지역별 비교</strong>
-            <span>광교, 수지, 판교, 동탄 등 인기 지역을 카드형으로 비교</span>
-          </div>
-          <div>
-            <strong>AI 추천 연결</strong>
-            <span>사용자 조건 입력 후 매매 가능 지역을 추천하는 흐름</span>
-          </div>
+    <aside class="dashboard-card compare-summary">
+      <div class="card-heading"><div><span>COMPARISON</span><h2>지역 비교 요약</h2></div></div>
+      <div class="region-versus">
+        <div><b id="baseShort">-</b><strong id="basePrice">-</strong><span id="baseRate">-</span></div>
+        <i class="ti ti-arrows-exchange"></i>
+        <div><b id="compareShort">-</b><strong id="comparePrice">-</strong><span id="compareRate">-</span></div>
       </div>
+      <div class="insight-box"><i class="ti ti-bulb"></i><p id="comparisonInsight">비교할 지역을 선택해 주세요.</p></div>
     </aside>
-
   </section>
 
-  <section class="detail-panel">
-    <h2>핵심 지표 요약</h2>
-
-    <div class="data-grid">
-      <article class="data-card">
-        <span>가격 흐름</span>
-        <strong>보합</strong>
-        <p>일부 인기 지역은 유지, 외곽 지역은 관망 분위기가 나타납니다.</p>
-      </article>
-      <article class="data-card">
-        <span>수요 성격</span>
-        <strong>실거주</strong>
-        <p>투자보다 실제 거주 목적의 문의가 더 자연스럽습니다.</p>
-      </article>
-      <article class="data-card">
-        <span>체크 포인트</span>
-        <strong>예산</strong>
-        <p>대출 가능 금액과 월 부담액을 함께 계산하는 기능이 필요합니다.</p>
-      </article>
-    </div>
-
-    <div class="notice-box">
-      이 페이지는 집찾GO 프로젝트용 시장동향 상세 화면입니다. 실제 서비스에서는 국토교통부, 한국부동산원, KB부동산 등 외부 데이터와 연결해 수치를 자동 업데이트할 수 있습니다.
-    </div>
+  <section class="dashboard-card ranking-section">
+    <div class="card-heading"><div><span>REGION RANKING</span><h2>서울 주요 지역 매매가격 순위</h2></div><small>84㎡ 기준 · 평균 매매가</small></div>
+    <div class="ranking-list" id="rankingList"></div>
   </section>
 
-
-
-  <section class="report-nav-section">
-    <div class="report-nav-title">
-      <p class="panel-label">다른 리포트 보기</p>
-      <h2>시장동향 상세 리포트</h2>
-      <p>관심 있는 항목을 선택하면 관련 상세 페이지로 바로 이동합니다.</p>
+  <section class="dashboard-card transaction-section">
+    <div class="card-heading"><div><span>RECENT DEALS</span><h2>최근 실거래 내역</h2></div><label class="table-search"><i class="ti ti-search"></i><input id="dealSearch" type="search" placeholder="단지명 검색"></label></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>계약일</th><th>지역</th><th>단지명</th><th>면적</th><th>층</th><th>거래금액</th><th>변동</th></tr></thead><tbody id="dealTableBody"></tbody></table>
     </div>
-
-    <div class="report-nav-grid">
-      <a href="/templates/market/jeonse.html" class="report-nav-card">
-        <i class="ti ti-home-dollar"></i>
-        <strong>전세시장</strong>
-        <span>전세 수요 변화와 실거주 체크 포인트</span>
-      </a>
-      <a href="/templates/market/volume.html" class="report-nav-card">
-        <i class="ti ti-chart-bar"></i>
-        <strong>거래량</strong>
-        <span>거래량 변화와 관망세 흐름 분석</span>
-      </a>
-      <a href="/templates/market/region.html" class="report-nav-card">
-        <i class="ti ti-map-pin-star"></i>
-        <strong>관심지역</strong>
-        <span>광교·수지·판교·동탄 지역별 특징</span>
-      </a>
-      <a href="/templates/market/ai-report.html" class="report-nav-card">
-        <i class="ti ti-message-chatbot"></i>
-        <strong>AI 시장 분석</strong>
-        <span>AI 관점에서 정리한 오늘의 시장 흐름</span>
-      </a>
-      <a href="/templates/market/rate.html" class="report-nav-card">
-        <i class="ti ti-percentage"></i>
-        <strong>금리 영향</strong>
-        <span>대출 부담과 매수 심리 변화</span>
-      </a>
-      <a href="/templates/market/traffic.html" class="report-nav-card">
-        <i class="ti ti-train"></i>
-        <strong>교통 호재</strong>
-        <span>역세권과 신규 교통망 관심 지역</span>
-      </a>
-      <a href="/templates/market/school.html" class="report-nav-card">
-        <i class="ti ti-school"></i>
-        <strong>학군 수요</strong>
-        <span>학군과 생활권 중심의 실거주 수요</span>
-      </a>
-    </div>
+    <p class="empty-deals" id="emptyDeals" hidden>검색 조건에 맞는 거래가 없습니다.</p>
   </section>
 
-  <div class="detail-actions">
-    <a href="/templates/market/trend.html" class="detail-btn ghost">
-      <i class="ti ti-arrow-left"></i>
-      목록으로 돌아가기
-    </a>
-
-    <a href="/index.html" class="detail-btn primary">
-      <i class="ti ti-home"></i>
-      메인으로 이동
-    </a>
-  </div>
-
+  <nav class="sale-actions"><a href="/templates/market/trend.html"><i class="ti ti-arrow-left"></i> 목록으로 돌아가기</a><a href="/index.html"><i class="ti ti-home"></i> 메인으로 이동</a></nav>
 </main>
 
-<footer class="trend-footer">
-
-  <div class="footer-inner">
-
-    <div class="footer-brand">
-      <a href="/index.html">
-        <img src="/static/images/logo.png" alt="집찾GO">
-      </a>
-
-      <div>
-        <h2>집찾GO</h2>
-        <p>AI가 조건에 맞는 집을 더 쉽고 빠르게 찾아드립니다.</p>
-      </div>
-    </div>
-
-    <div class="footer-menu">
-      <a href="/index.html">홈</a>
-      <a href="/templates/property/map.html">지도</a>
-      <a href="/templates/property/register.html">매물등록</a>
-      <a href="/templates/property/local.html">회사 서비스</a>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>
-      집찾GO | AI 부동산 추천 플랫폼
-      <span>대표: 홍길동</span>
-      <span>사업자등록번호: 111-00-005544</span>
-      <span>이메일: jipchatgo@email.com</span>
-    </p>
-
-    <p>
-      Copyright © 2026 집찾GO. All rights reserved.
-    </p>
-  </div>
-
-</footer>
-
+<footer class="site-footer"><div class="footer-top"><div class="footer-brand"><a href="/index.html"><img src="/static/images/logo.png" alt="집찾GO"></a><div><h2>집찾GO</h2><p>AI가 조건에 맞는 집을 더 쉽고 빠르게 찾아드립니다.</p></div></div><nav class="footer-links"><a href="/index.html">메인</a><a href="/templates/market/trend.html">시장동향</a><a href="/templates/property/local.html">회사 서비스</a><a href="/templates/support/contact.html">고객센터</a></nav></div><div class="footer-info"><span>집찾GO</span><span>매매가격 비교 서비스</span><span>시연 데이터</span></div></footer>
 <script src="/static/js/common.js"></script>
+<script src="/static/js/sale.js"></script>
 </body>
 </html>
