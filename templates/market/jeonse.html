@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-      전세가격 실시간 비교 | 집찾GO
+      전월세 실시간 비교 | 집찾GO
     </title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <link rel="stylesheet" href="/static/css/common.css">
@@ -57,17 +57,17 @@
           <span class="live-badge">
             <i>
             </i>
-            LIVE DEMO · 전세 실거래 비교
+            LIVE · 전월세 실거래 비교
           </span>
           <h1>
-            지역별 아파트 전세가격을
+            지역별 아파트 전월세를
             <br>
             <strong>
               한눈에 비교하세요
             </strong>
           </h1>
           <p>
-            관심 지역의 평균 전세보증금과 전세가율, 거래량, 최근 전세 실거래를 빠르게 비교할 수 있습니다.
+            관심 지역의 평균 보증금과 월세 여부, 거래량, 최근 전월세 실거래를 빠르게 비교할 수 있습니다.
           </p>
         </div>
         <div class="update-state">
@@ -101,17 +101,35 @@
             전용면적
           </span>
           <select id="areaFilter">
-            <option value="all">
+            <option value="all" selected>
               전체 면적
+            </option>
+            <option value="39">
+              39㎡
+            </option>
+            <option value="49">
+              49㎡
             </option>
             <option value="59">
               59㎡
             </option>
-            <option value="84" selected>
+            <option value="74">
+              74㎡
+            </option>
+            <option value="84">
               84㎡
+            </option>
+            <option value="99">
+              99㎡
             </option>
             <option value="114">
               114㎡
+            </option>
+            <option value="135">
+              135㎡
+            </option>
+            <option value="160">
+              160㎡ 이상
             </option>
           </select>
         </label>
@@ -141,14 +159,14 @@
         <i class="ti ti-info-circle">
         </i>
         <span>
-          학교 시연을 위한 샘플 데이터입니다. 실제 서비스에서는 국토교통부 전월세 실거래가 API와 연동됩니다.
+          국토교통부 전월세 실거래가 API와 연결된 데이터입니다.
         </span>
       </div>
-      <section class="metric-grid" aria-label="핵심 전세 지표">
+      <section class="metric-grid" aria-label="핵심 전월세 지표">
         <article>
           <div class="metric-head">
             <span>
-              평균 전세보증금
+              평균 보증금
             </span>
             <i class="ti ti-home-dollar">
             </i>
@@ -163,7 +181,7 @@
         <article>
           <div class="metric-head">
             <span>
-              평균 전세가율
+              평균 보증금 비율
             </span>
             <i class="ti ti-percentage">
             </i>
@@ -214,7 +232,7 @@
                 JEONSE TREND
               </span>
               <h2>
-                평균 전세보증금 추이
+                평균 보증금 추이
               </h2>
             </div>
             <div class="chart-legend">
@@ -235,7 +253,7 @@
             </div>
           </div>
           <div class="chart-wrap">
-            <svg id="priceChart" role="img" aria-label="지역별 평균 전세보증금 추이 차트">
+            <svg id="priceChart" role="img" aria-label="지역별 평균 보증금 추이 차트">
             </svg>
           </div>
         </article>
@@ -292,7 +310,7 @@
               REGION RANKING
             </span>
             <h2>
-              서울 주요 지역 전세가격 순위
+              서울·경기 전월세 보증금 순위
             </h2>
           </div>
           <small>
@@ -309,45 +327,27 @@
               RECENT CONTRACTS
             </span>
             <h2>
-              최근 전세 실거래 내역
+              최근 전월세 실거래 내역
             </h2>
           </div>
           <label class="table-search">
             <i class="ti ti-search">
             </i>
-            <input id="dealSearch" type="search" placeholder="단지명 검색">
+            <select id="dealSearch" aria-label="최근 전월세 실거래 전용면적 선택">
+              <option value="">전체 면적</option>
+              <option value="39">39㎡</option>
+              <option value="49">49㎡</option>
+              <option value="59">59㎡</option>
+              <option value="74">74㎡</option>
+              <option value="84">84㎡</option>
+              <option value="99">99㎡</option>
+              <option value="114">114㎡</option>
+              <option value="135">135㎡</option>
+              <option value="160">160㎡ 이상</option>
+            </select>
           </label>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>
-                  계약일
-                </th>
-                <th>
-                  지역
-                </th>
-                <th>
-                  단지명
-                </th>
-                <th>
-                  면적
-                </th>
-                <th>
-                  층
-                </th>
-                <th>
-                  보증금
-                </th>
-                <th>
-                  갱신 여부
-                </th>
-              </tr>
-            </thead>
-            <tbody id="dealTableBody">
-            </tbody>
-          </table>
+        <div class="deal-groups" id="dealGroups">
         </div>
         <p class="empty-deals" id="emptyDeals" hidden>
           검색 조건에 맞는 거래가 없습니다.
@@ -401,10 +401,10 @@
           집찾GO
         </span>
         <span>
-          전세가격 비교 서비스
+          전월세 비교 서비스
         </span>
         <span>
-          시연 데이터
+          국토교통부 실거래가 API
         </span>
       </div>
     </footer>

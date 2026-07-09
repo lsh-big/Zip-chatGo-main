@@ -346,12 +346,40 @@
 .table-search i {
   color:#94a3b8
 }
-.table-search input {
+.table-search input,
+.table-search select {
   border:0;
-  outline:0
+  outline:0;
+  color:#0f172a;
+  background:transparent;
+  font-weight:800
 }
 .table-wrap {
   overflow-x:auto
+}
+.deal-groups {
+  display:grid;
+  gap:18px
+}
+.deal-group {
+  display:grid;
+  gap:10px
+}
+.deal-group-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px
+}
+.deal-group-head strong {
+  color:#0f172a;
+  font-size:16px;
+  font-weight:900
+}
+.deal-group-head span {
+  color:#64748b;
+  font-size:13px;
+  font-weight:800
 }
 table {
   width:100%;
@@ -526,11 +554,28 @@ td strong {
   border-radius:18px;
   background:#f8fafc
 }
+.indicator-grid article.is-priority {
+  border-color:#1e88ff;
+  background:#eef6ff;
+  box-shadow:0 12px 28px rgba(30,136,255,.14)
+}
 .indicator-grid article>div:first-child {
   display:flex;
   align-items:center;
   gap:7px;
   margin-bottom:16px
+}
+.indicator-grid article.is-priority>div:first-child strong::after {
+  content:"선택 지표";
+  display:inline-flex;
+  margin-left:8px;
+  padding:3px 7px;
+  border-radius:999px;
+  color:#0b63ce;
+  background:#dbeafe;
+  font-size:10px;
+  font-weight:900;
+  vertical-align:middle
 }
 .indicator-grid article>div:first-child i {
   color:#1e88ff;

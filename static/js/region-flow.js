@@ -141,10 +141,7 @@ const positions=[[18,
 function money(v) {
   const e=Math.floor(v/10000),
   m=v%10000;
-  return `${e}억${m?` $ {
-    m.toLocaleString()
-  }
-  만원`:"원"}`
+  return m ? `${e}억 ${m.toLocaleString()}만원` : `${e}억원`
 }
 function adjustedRows() {
   const housing=$("#housingFilter").value,
@@ -201,10 +198,7 @@ function renderChart(rows) {
   max=Math.max(...arr)*1.15,
   pts=arr.map((v,i)=>`${p+i*(w-p*2)/(arr.length-1)},${h-p-v/max*(h-p*2)}`).join(' ');
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="5" y="${y+4}">$ {
-    Math.round(max-i*max/4)
-  }
-  </text>`}).join('')}</g><polyline class="line base" points="${pts}"/>`
+  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="5" y="${y+4}">${Math.round(max-i*max/4)}</text>`}).join('')}</g><polyline class="line base" points="${pts}"/>`
 }
 function renderReasons(rows) {
   $("#reasonList").innerHTML=rows.slice(0,3).map(r=>`<p><i class="ti ti-circle-check"></i><span><strong>${r[0]}</strong> · ${r[4]}</span></p>`).join('')
@@ -222,8 +216,5 @@ function tick() {
 }
 $("#analyzeBtn").addEventListener('click',update);
 $("#regionSearch").addEventListener('input',()=>renderTable());
-[$("#housingFilter"),
-$("#ageFilter"),
-$("#periodFilter")].forEach(e=>e.addEventListener('change',update));
 update();
 setInterval(tick,1000);

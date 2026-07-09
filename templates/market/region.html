@@ -57,7 +57,7 @@
           <span class="live-badge">
             <i>
             </i>
-            LIVE DEMO · 지역 종합 비교
+            LIVE · 지역 종합 비교
           </span>
           <h1>
             가격부터 생활환경까지
@@ -67,7 +67,7 @@
             </strong>
           </h1>
           <p>
-            매매가·전세가율·거래량·교통·학군·생활편의를 종합해 나에게 어울리는 지역을 비교합니다.
+            매매가·전세가율·거래량·가격 안정성·가격 경쟁력을 종합해 나에게 어울리는 지역을 비교합니다.
           </p>
         </div>
         <div class="update-state">
@@ -101,33 +101,54 @@
             전용면적
           </span>
           <select id="areaFilter">
+            <option value="all" selected>
+              전체 면적
+            </option>
+            <option value="39">
+              39㎡
+            </option>
+            <option value="49">
+              49㎡
+            </option>
             <option value="59">
               59㎡
             </option>
-            <option value="84" selected>
+            <option value="74">
+              74㎡
+            </option>
+            <option value="84">
               84㎡
+            </option>
+            <option value="99">
+              99㎡
             </option>
             <option value="114">
               114㎡
+            </option>
+            <option value="135">
+              135㎡
+            </option>
+            <option value="160">
+              160㎡ 이상
             </option>
           </select>
         </label>
         <label>
           <span>
-            중요 조건
+            중요 지표
           </span>
           <select id="priorityFilter">
             <option value="balanced">
               종합 균형
             </option>
-            <option value="transport">
-              교통 중심
+            <option value="liquidity">
+              거래 활성도 중심
             </option>
-            <option value="school">
-              학군 중심
+            <option value="stability">
+              가격 안정성 중심
             </option>
             <option value="value">
-              가격 중심
+              가격 경쟁력 중심
             </option>
           </select>
         </label>
@@ -141,9 +162,26 @@
         <i class="ti ti-info-circle">
         </i>
         <span>
-          학교 시연용 샘플 데이터입니다. 실제 서비스에서는 실거래·교통·교육·생활편의 공공데이터와 연동됩니다.
+          국토교통부 실거래가 API 기반 지역 비교 데이터입니다. 보조 점수는 거래량, 가격 변동률, 전세가율을 기준으로 계산합니다.
         </span>
       </div>
+      <section class="dashboard-card ranking-section">
+        <div class="card-heading">
+          <div>
+            <span>
+              MARKET INDICATORS
+            </span>
+            <h2>
+              실거래 기반 지표 비교
+            </h2>
+          </div>
+          <small>
+            100점 만점
+          </small>
+        </div>
+        <div class="indicator-grid" id="indicatorGrid">
+        </div>
+      </section>
       <section class="metric-grid">
         <article>
           <div class="metric-head">
@@ -285,23 +323,6 @@
           </div>
         </aside>
       </section>
-      <section class="dashboard-card ranking-section">
-        <div class="card-heading">
-          <div>
-            <span>
-              LIVING INDICATORS
-            </span>
-            <h2>
-              세부 생활지표 비교
-            </h2>
-          </div>
-          <small>
-            100점 만점
-          </small>
-        </div>
-        <div class="indicator-grid" id="indicatorGrid">
-        </div>
-      </section>
       <section class="dashboard-card transaction-section">
         <div class="card-heading">
           <div>
@@ -309,14 +330,9 @@
               ALL REGIONS
             </span>
             <h2>
-              서울 주요 지역 종합 현황
+              조회 지역 종합 현황
             </h2>
           </div>
-          <label class="table-search">
-            <i class="ti ti-search">
-            </i>
-            <input id="regionSearch" type="search" placeholder="지역명 검색">
-          </label>
         </div>
         <div class="table-wrap">
           <table>
@@ -335,10 +351,10 @@
                   월 거래량
                 </th>
                 <th>
-                  교통
+                  거래 활성도
                 </th>
                 <th>
-                  학군
+                  가격 안정성
                 </th>
                 <th>
                   종합점수
@@ -404,7 +420,7 @@
           지역 종합 비교 서비스
         </span>
         <span>
-          시연 데이터
+          국토교통부 실거래가 API
         </span>
       </div>
     </footer>

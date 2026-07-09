@@ -134,10 +134,7 @@ regionEl.value='송파구';
 function money(v) {
   const e=Math.floor(v/10000),
   m=v%10000;
-  return `${e}억${m?` $ {
-    m.toLocaleString()
-  }
-  만원`:"원"}`
+  return m ? `${e}억 ${m.toLocaleString()}만원` : `${e}억원`
 }
 function update() {
   const name=regionEl.value,
@@ -190,8 +187,5 @@ function tick() {
 }
 $('#analyzeBtn').addEventListener('click',update);
 $('#regionSearch').addEventListener('input',renderTable);
-[$('#schoolLevel'),
-$('#distanceFilter'),
-$('#areaFilter')].forEach(e=>e.addEventListener('change',update));
 update();
 setInterval(tick,1000);

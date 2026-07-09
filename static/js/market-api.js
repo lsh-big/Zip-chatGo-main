@@ -4,7 +4,7 @@
 ============================== */
 
 (function () {
-  const DEFAULT_REGION = '41117'; // 수원 영통구 · 광교
+  const DEFAULT_REGION = '41117';
 
   document.addEventListener('DOMContentLoaded', () => {
     loadMarketSummary();
@@ -48,7 +48,7 @@
 
     setText('volumeStatus', data.volumeStatus);
     setText('volumeText', data.volumeText);
-    setText('tradeCount', `${data.tradeCount}건`);
+    setText('tradeCount', `${data.tradeCount || 0}건`);
     setText('volumeRate', formatRate(data.volumeChangeRate));
 
     setText('hotRegion', data.hotRegion);
@@ -70,7 +70,7 @@
     el.innerHTML = list.map(item => `
       <li>
         <strong>${escapeHtml(item.aptName)}</strong>
-        <span>${escapeHtml(item.dong)} · ${item.area}㎡ · ${item.floor}층 · ${formatMoney(item.amount)}</span>
+        <span>${escapeHtml(item.dong)} · ${escapeHtml(item.area)}㎡ · ${escapeHtml(item.floor)}층 · ${formatMoney(item.amount)}</span>
       </li>
     `).join('');
   }
@@ -87,7 +87,7 @@
     el.innerHTML = list.map(item => `
       <li>
         <strong>${escapeHtml(item.aptName)}</strong>
-        <span>${escapeHtml(item.dong)} · ${item.area}㎡ · 보증금 ${formatMoney(item.deposit)} · 월세 ${item.monthlyRent || 0}만원</span>
+        <span>${escapeHtml(item.dong)} · ${escapeHtml(item.area)}㎡ · 보증금 ${formatMoney(item.deposit)} · 월세 ${Number(item.monthlyRent || 0).toLocaleString()}만원</span>
       </li>
     `).join('');
   }
@@ -104,7 +104,7 @@
     setText('jeonseStatus', '확인 필요');
     setText('volumeStatus', '확인 필요');
     setText('hotRegion', '확인 필요');
-    setText('aiText', 'API 서버 또는 인증키 상태를 확인해주세요.');
+    setText('aiText', 'API 서버 또는 인증키 상태를 확인해 주세요.');
   }
 
   function setText(key, value) {

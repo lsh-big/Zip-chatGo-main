@@ -15,10 +15,8 @@ const MOLIT_SERVICE_KEY = process.env.MOLIT_SERVICE_KEY || '';
 const DEFAULT_LAWD_CD = process.env.DEFAULT_LAWD_CD || '41117';
 const DEFAULT_DEAL_YMD = process.env.DEFAULT_DEAL_YMD || getPreviousMonthYmd();
 
-// 국토교통부 실거래가 OpenAPI 기본 주소
-// 필요하면 .env에서 바꿀 수 있게 구성했습니다.
 const APT_TRADE_URL = process.env.MOLIT_APT_TRADE_URL ||
-  'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev';
+  'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade';
 
 const APT_RENT_URL = process.env.MOLIT_APT_RENT_URL ||
   'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent';
@@ -39,10 +37,22 @@ const parser = new XMLParser({
 });
 
 app.use(express.json());
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use(express.static(projectRoot));
 
 app.get('/api/market/health', (req, res) => {
-  res.json({ ok: true, service: 'jipchatgo-market-api', defaultDealYmd: DEFAULT_DEAL_YMD });
+  res.json({
+    ok: true,
+    service: 'jipchatgo-market-api',
+    defaultDealYmd: DEFAULT_DEAL_YMD,
+    source: hasServiceKey() ? 'molit-openapi' : 'demo'
+  });
 });
 
 app.get('/api/market/summary', async (req, res) => {
@@ -59,8 +69,7 @@ app.get('/api/market/summary', async (req, res) => {
       return res.status(400).json({ ok: false, message: 'month는 YYYYMM 형식이어야 합니다. 예: 202606' });
     }
 
-    // API 키가 없으면 화면 테스트가 가능하도록 데모 데이터를 내려줍니다.
-    if (!MOLIT_SERVICE_KEY || MOLIT_SERVICE_KEY.includes('여기에')) {
+    if (!hasServiceKey()) {
       return res.json(makeDemoSummary(lawdCd, dealYmd));
     }
 
@@ -71,7 +80,7 @@ app.get('/api/market/summary', async (req, res) => {
       callMolitApi(APT_RENT_URL, lawdCd, prevYmd)
     ]);
 
-    const summary = buildSummary({
+    res.json(buildSummary({
       lawdCd,
       dealYmd,
       prevYmd,
@@ -79,9 +88,7 @@ app.get('/api/market/summary', async (req, res) => {
       tradePrev: tradePrev.items,
       rentNow: rentNow.items,
       rentPrev: rentPrev.items
-    });
-
-    res.json(summary);
+    }));
   } catch (error) {
     console.error(error);
     res.status(500).json({
@@ -93,30 +100,29 @@ app.get('/api/market/summary', async (req, res) => {
 });
 
 async function callMolitApi(baseUrl, lawdCd, dealYmd) {
-  const url = new URL(baseUrl);
-  url.searchParams.set('serviceKey', MOLIT_SERVICE_KEY);
-  url.searchParams.set('LAWD_CD', lawdCd);
-  url.searchParams.set('DEAL_YMD', dealYmd);
-  url.searchParams.set('pageNo', '1');
-  url.searchParams.set('numOfRows', '1000');
+  const url = buildMolitUrl(baseUrl, {
+    serviceKey: MOLIT_SERVICE_KEY,
+    LAWD_CD: lawdCd,
+    DEAL_YMD: dealYmd,
+    pageNo: '1',
+    numOfRows: '1000'
+  });
 
-  const response = await fetch(url.toString(), {
+  const response = await fetch(url, {
     method: 'GET',
-    headers: { 'Accept': 'application/xml,text/xml,*/*' }
+    headers: { Accept: 'application/xml,text/xml,*/*' }
   });
 
   const text = await response.text();
 
   if (!response.ok) {
-    throw new Error(`공공 API 호출 실패: ${response.status}`);
+    throw new Error(`공공 API 호출 실패: ${response.status} ${extractApiErrorMessage(text)}`);
   }
 
   const xml = parser.parse(text);
-
   const serviceError = xml?.OpenAPI_ServiceResponse?.cmmMsgHeader;
   if (serviceError) {
-    const msg = serviceError.returnAuthMsg || serviceError.errMsg || '공공 API 인증 오류';
-    throw new Error(msg);
+    throw new Error(serviceError.returnAuthMsg || serviceError.errMsg || '공공 API 인증 오류');
   }
 
   const header = xml?.response?.header;
@@ -134,24 +140,52 @@ async function callMolitApi(baseUrl, lawdCd, dealYmd) {
   };
 }
 
-function buildSummary({ lawdCd, dealYmd, prevYmd, tradeNow, tradePrev, rentNow, rentPrev }) {
-  const tradeAvgNow = average(tradeNow.map(item => toNumber(item.dealAmount || item.dealAmt || item.거래금액)));
-  const tradeAvgPrev = average(tradePrev.map(item => toNumber(item.dealAmount || item.dealAmt || item.거래금액)));
+function extractApiErrorMessage(text) {
+  if (!text) return '';
+  try {
+    const xml = parser.parse(text);
+    const serviceError = xml?.OpenAPI_ServiceResponse?.cmmMsgHeader;
+    if (serviceError) {
+      return serviceError.returnAuthMsg || serviceError.errMsg || '';
+    }
+    return xml?.response?.header?.resultMsg || '';
+  } catch {
+    return text.replace(/\s+/g, ' ').trim().slice(0, 200);
+  }
+}
 
-  const rentDepositNow = average(rentNow.map(item => toNumber(item.deposit || item.보증금액)));
-  const rentDepositPrev = average(rentPrev.map(item => toNumber(item.deposit || item.보증금액)));
+function buildMolitUrl(baseUrl, params) {
+  const url = new URL(baseUrl);
+  const { serviceKey, ...rest } = params;
+  Object.entries(rest).forEach(([key, value]) => {
+    url.searchParams.set(key, value);
+  });
+
+  const separator = url.toString().includes('?') ? '&' : '?';
+  const keyParam = serviceKey.includes('%')
+    ? `serviceKey=${serviceKey}`
+    : `serviceKey=${encodeURIComponent(serviceKey)}`;
+  return `${url.toString()}${separator}${keyParam}`;
+}
+
+function buildSummary({ lawdCd, dealYmd, prevYmd, tradeNow, tradePrev, rentNow, rentPrev }) {
+  const tradeAvgNow = average(tradeNow.map(item => toNumber(getFirst(item, ['dealAmount', 'dealAmt', '거래금액']))));
+  const tradeAvgPrev = average(tradePrev.map(item => toNumber(getFirst(item, ['dealAmount', 'dealAmt', '거래금액']))));
+  const rentDepositNow = average(rentNow.map(item => toNumber(getFirst(item, ['deposit', '보증금액']))));
+  const rentDepositPrev = average(rentPrev.map(item => toNumber(getFirst(item, ['deposit', '보증금액']))));
 
   const saleRate = changeRate(tradeAvgNow, tradeAvgPrev);
   const rentRate = changeRate(rentDepositNow, rentDepositPrev);
-
   const volumeNow = tradeNow.length;
   const volumePrev = tradePrev.length;
   const volumeRate = changeRate(volumeNow, volumePrev);
+  const rentVolumeNow = rentNow.length;
+  const rentVolumePrev = rentPrev.length;
+  const rentVolumeRate = changeRate(rentVolumeNow, rentVolumePrev);
 
-  const saleStatus = getStatusByRate(saleRate, '가격');
-  const jeonseStatus = getStatusByRate(rentRate, '전세');
+  const saleStatus = getStatusByRate(saleRate);
+  const jeonseStatus = getStatusByRate(rentRate);
   const volumeStatus = getVolumeStatus(volumeRate);
-
   const topDongs = countTopDongs([...tradeNow, ...rentNow]);
   const hotRegion = topDongs.length ? topDongs.slice(0, 2).join(' · ') : (REGION_NAMES[lawdCd] || '관심지역');
 
@@ -173,9 +207,12 @@ function buildSummary({ lawdCd, dealYmd, prevYmd, tradeNow, tradePrev, rentNow, 
     tradeCount: volumeNow,
     tradeCountPrev: volumePrev,
     volumeChangeRate: volumeRate,
-    sampleTradeList: tradeNow.slice(0, 6).map(normalizeTrade),
-    sampleRentList: rentNow.slice(0, 6).map(normalizeRent),
-    saleText: makeSaleText(saleStatus, saleRate, tradeAvgNow, tradeNow.length),
+    rentCount: rentVolumeNow,
+    rentCountPrev: rentVolumePrev,
+    rentVolumeChangeRate: rentVolumeRate,
+    sampleTradeList: tradeNow.slice(0, 50).map(normalizeTrade),
+    sampleRentList: rentNow.slice(0, 50).map(normalizeRent),
+    saleText: makeSaleText(saleStatus, saleRate, tradeAvgNow, volumeNow),
     jeonseText: makeJeonseText(jeonseStatus, rentRate, rentDepositNow, rentNow.length),
     volumeText: makeVolumeText(volumeStatus, volumeRate, volumeNow, volumePrev),
     aiText: makeAiText(saleStatus, jeonseStatus, volumeStatus, hotRegion)
@@ -184,24 +221,24 @@ function buildSummary({ lawdCd, dealYmd, prevYmd, tradeNow, tradePrev, rentNow, 
 
 function normalizeTrade(item) {
   return {
-    aptName: item.aptNm || item.아파트 || '-',
-    dong: item.umdNm || item.법정동 || '-',
-    amount: toNumber(item.dealAmount || item.dealAmt || item.거래금액),
-    area: item.excluUseAr || item.exclUseAr || item.전용면적 || '-',
-    floor: item.floor || item.층 || '-',
-    day: item.dealDay || item.계약일 || '-'
+    aptName: getFirst(item, ['aptNm', '아파트']) || '-',
+    dong: getFirst(item, ['umdNm', '법정동']) || '-',
+    amount: toNumber(getFirst(item, ['dealAmount', 'dealAmt', '거래금액'])),
+    area: getFirst(item, ['excluUseAr', 'exclUseAr', '전용면적']) || '-',
+    floor: getFirst(item, ['floor', '층']) || '-',
+    day: getFirst(item, ['dealDay', '계약일']) || '-'
   };
 }
 
 function normalizeRent(item) {
   return {
-    aptName: item.aptNm || item.아파트 || '-',
-    dong: item.umdNm || item.법정동 || '-',
-    deposit: toNumber(item.deposit || item.보증금액),
-    monthlyRent: toNumber(item.monthlyRent || item.월세금액),
-    area: item.excluUseAr || item.exclUseAr || item.전용면적 || '-',
-    floor: item.floor || item.층 || '-',
-    day: item.dealDay || item.계약일 || '-'
+    aptName: getFirst(item, ['aptNm', '아파트']) || '-',
+    dong: getFirst(item, ['umdNm', '법정동']) || '-',
+    deposit: toNumber(getFirst(item, ['deposit', '보증금액'])),
+    monthlyRent: toNumber(getFirst(item, ['monthlyRent', '월세금액'])),
+    area: getFirst(item, ['excluUseAr', 'exclUseAr', '전용면적']) || '-',
+    floor: getFirst(item, ['floor', '층']) || '-',
+    day: getFirst(item, ['dealDay', '계약일']) || '-'
   };
 }
 
@@ -224,6 +261,9 @@ function makeDemoSummary(lawdCd, dealYmd) {
     tradeCount: 42,
     tradeCountPrev: 39,
     volumeChangeRate: 7.7,
+    rentCount: 28,
+    rentCountPrev: 24,
+    rentVolumeChangeRate: 16.7,
     sampleTradeList: [
       { aptName: '광교 예시 아파트', dong: '이의동', amount: 92000, area: '84.9', floor: '12', day: '8' },
       { aptName: '영통 예시 단지', dong: '원천동', amount: 76000, area: '74.3', floor: '7', day: '14' }
@@ -241,7 +281,7 @@ function makeDemoSummary(lawdCd, dealYmd) {
 function countTopDongs(items) {
   const counts = new Map();
   items.forEach(item => {
-    const dong = item.umdNm || item.법정동;
+    const dong = getFirst(item, ['umdNm', '법정동']);
     if (!dong) return;
     counts.set(dong, (counts.get(dong) || 0) + 1);
   });
@@ -262,7 +302,7 @@ function makeJeonseText(status, rate, avg, count) {
 }
 
 function makeVolumeText(status, rate, now, prev) {
-  return `거래량은 전월 ${prev}건에서 현재 ${now}건으로 ${formatRate(rate)} 변화해 ${status} 분위기입니다.`;
+  return `거래량은 전월 ${prev}건에서 현재 ${now}건으로 ${formatRate(rate)} 변해 ${status} 분위기입니다.`;
 }
 
 function makeAiText(saleStatus, jeonseStatus, volumeStatus, hotRegion) {
@@ -273,6 +313,13 @@ function average(values) {
   const nums = values.filter(value => Number.isFinite(value) && value > 0);
   if (!nums.length) return 0;
   return Math.round(nums.reduce((sum, value) => sum + value, 0) / nums.length);
+}
+
+function getFirst(item, keys) {
+  for (const key of keys) {
+    if (item?.[key] !== undefined && item[key] !== null && item[key] !== '') return item[key];
+  }
+  return undefined;
 }
 
 function toNumber(value) {
@@ -327,6 +374,10 @@ function getPrevYmd(ymd) {
   const month = Number(ymd.slice(4, 6));
   const date = new Date(year, month - 2, 1);
   return `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function hasServiceKey() {
+  return Boolean(MOLIT_SERVICE_KEY && !MOLIT_SERVICE_KEY.includes('여기에') && !MOLIT_SERVICE_KEY.includes('YOUR_'));
 }
 
 app.listen(PORT, () => {

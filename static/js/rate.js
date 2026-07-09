@@ -95,10 +95,7 @@ function chart() {
   max=4.6,
   pts=x=>x.map((v,i)=>`${p+i*(w-p*2)/(x.length-1)},${h-p-(v-min)/(max-min)*(h-p*2)}`).join(' ');
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="5" y="${y+4}">$ {
-    (max-i*(max-min)/4).toFixed(1)
-  }
-  %</text>`}).join('')}</g><polyline class="line base" points="${pts(a)}"/><polyline class="line compare" points="${pts(b)}"/>`
+  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="5" y="${y+4}">${(max-i*(max-min)/4).toFixed(1)}%</text>`}).join('')}</g><polyline class="line base" points="${pts(a)}"/><polyline class="line compare" points="${pts(b)}"/>`
 }
 function tick() {
   $('#updatedAt').textContent=new Date().toLocaleTimeString('ko-KR', {
@@ -106,9 +103,6 @@ function tick() {
   })
 }
 $('#calculateBtn').addEventListener('click',update);
-[$('#loanYears'),
-$('#rateType'),
-$('#repayment')].forEach(e=>e.addEventListener('change',update));
 chart();
 update();
 setInterval(tick,1000);

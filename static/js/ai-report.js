@@ -290,10 +290,7 @@ function renderChart(actual,period,forecast) {
   max=Math.max(...series)+5,
   pts=(arr,start=0)=>arr.map((v,i)=>`${p+(i+start)*(w-p*2)/(series.length-1)},${h-p-(v-min)/(max-min)*(h-p*2)}`).join(' ');
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="8" y="${y+4}">$ {
-    Math.round(max-i*(max-min)/4)
-  }
-  </text>`}).join('')}</g><polyline class="line base" points="${pts(actual)}"/><polyline class="line compare forecast" points="${pts([actual.at(-1),...future],actual.length-1)}"/>`
+  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="8" y="${y+4}">${Math.round(max-i*(max-min)/4)}</text>`}).join('')}</g><polyline class="line base" points="${pts(actual)}"/><polyline class="line compare forecast" points="${pts([actual.at(-1),...future],actual.length-1)}"/>`
 }
 function renderFactors(factors) {
   $("#factorGrid").innerHTML=factors.map(([name,value,direction])=>`<article><div><span>${name}</span><b class="${direction>0?'up':'down'}">${direction>0?'상승':'하락'} 요인</b></div><strong>${value}<small>점</small></strong><div class="factor-bar"><i class="${direction>0?'positive':'negative'}" style="width:${value}%"></i></div><p>시장 영향도 ${value>=85?'매우 높음':value>=70?'높음':'보통'}</p></article>`).join('')
@@ -335,8 +332,5 @@ function tick() {
   })
 }
 $("#analyzeBtn").addEventListener('click',update);
-[$("#housingFilter"),
-$("#areaFilter"),
-$("#periodFilter")].forEach(e=>e.addEventListener('change',update));
 update();
 setInterval(tick,1000);

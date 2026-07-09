@@ -131,13 +131,7 @@ function renderRoute(name,d,time) {
   d.line,
   d.transfer?'환승역':'직통',
   destNames[$('#destination').value]];
-  $('#routeLine').innerHTML=stops.map((s,i)=>`<div><i class="ti ${i===0?'ti-home':i===stops.length-1?'ti-flag':'ti-train'}"></i><strong>${s}</strong><span>${i===stops.length-1?`$ {
-    time
-  }
-  분 도착`:`구간 $ {
-    i+1
-  }
-  `}</span></div>`).join('<b><i class="ti ti-chevron-right"></i></b>')
+  $('#routeLine').innerHTML=stops.map((s,i)=>`<div><i class="ti ${i===0?'ti-home':i===stops.length-1?'ti-flag':'ti-train'}"></i><strong>${s}</strong><span>${i===stops.length-1?`${time}분 도착`:`구간 ${i+1}`}</span></div>`).join('<b><i class="ti ti-chevron-right"></i></b>')
 }
 function renderProjects(list) {
   $('#projectGrid').innerHTML=list.map((p,i)=>`<article><span class="project-stage stage-${i}">${p[1]}</span><i class="ti ti-train"></i><h3>${p[0]}</h3><p>${p[2]}</p><div class="project-progress"><i style="width:${i?58:36}%"></i></div><small>일정은 관계기관 발표에 따라 변경될 수 있습니다.</small></article>`).join('')
@@ -156,8 +150,5 @@ function tick() {
 }
 $('#analyzeBtn').addEventListener('click',update);
 $('#regionSearch').addEventListener('input',renderTable);
-[$('#destination'),
-$('#departTime'),
-$('#transportType')].forEach(e=>e.addEventListener('change',update));
 update();
 setInterval(tick,1000);

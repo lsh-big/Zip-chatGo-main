@@ -57,7 +57,7 @@
           <span class="live-badge">
             <i>
             </i>
-            LIVE DEMO · 거래량 분석
+            LIVE · 거래량 분석
           </span>
           <h1>
             지역별 부동산 거래 흐름을
@@ -107,17 +107,35 @@
             전용면적
           </span>
           <select id="areaFilter">
-            <option value="all">
+            <option value="all" selected>
               전체 면적
             </option>
-            <option value="small">
-              60㎡ 이하
+            <option value="39">
+              39㎡
             </option>
-            <option value="medium">
-              60~85㎡
+            <option value="49">
+              49㎡
             </option>
-            <option value="large">
-              85㎡ 초과
+            <option value="59">
+              59㎡
+            </option>
+            <option value="74">
+              74㎡
+            </option>
+            <option value="84">
+              84㎡
+            </option>
+            <option value="99">
+              99㎡
+            </option>
+            <option value="114">
+              114㎡
+            </option>
+            <option value="135">
+              135㎡
+            </option>
+            <option value="160">
+              160㎡ 이상
             </option>
           </select>
         </label>
@@ -147,7 +165,7 @@
         <i class="ti ti-info-circle">
         </i>
         <span>
-          학교 시연용 샘플 데이터입니다. 실제 서비스에서는 국토교통부 실거래가 API와 매일 자동 연동됩니다.
+          국토교통부 실거래가 API와 연결된 거래량 데이터입니다.
         </span>
       </div>
       <section class="metric-grid">
@@ -199,7 +217,7 @@
         <article>
           <div class="metric-head">
             <span>
-              서울 내 순위
+              조회 지역 순위
             </span>
             <i class="ti ti-trophy">
             </i>
@@ -208,7 +226,7 @@
             -
           </strong>
           <p>
-            주요 8개 지역 기준
+            조회한 지역 기준
           </p>
         </article>
       </section>
@@ -273,7 +291,7 @@
               VOLUME RANKING
             </span>
             <h2>
-              서울 주요 지역 거래량 순위
+              서울·경기 거래량 순위
             </h2>
           </div>
           <small id="rankingCaption">
@@ -296,7 +314,18 @@
           <label class="table-search">
             <i class="ti ti-search">
             </i>
-            <input id="dealSearch" type="search" placeholder="단지명 검색">
+            <select id="dealSearch" aria-label="최근 신고 거래 전용면적 선택">
+              <option value="">전체 면적</option>
+              <option value="39">39㎡</option>
+              <option value="49">49㎡</option>
+              <option value="59">59㎡</option>
+              <option value="74">74㎡</option>
+              <option value="84">84㎡</option>
+              <option value="99">99㎡</option>
+              <option value="114">114㎡</option>
+              <option value="135">135㎡</option>
+              <option value="160">160㎡ 이상</option>
+            </select>
           </label>
         </div>
         <div class="table-wrap">
@@ -385,7 +414,7 @@
           거래량 분석 서비스
         </span>
         <span>
-          시연 데이터
+          국토교통부 실거래가 API
         </span>
       </div>
     </footer>
