@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 회원가입 화면 자동입력 제거 */
   if (signupForm) {
+    populateRegionSelect();
     clearSignupForm();
 
     setTimeout(clearSignupForm, 100);
@@ -45,6 +46,8 @@ function handleGuestLogin() {
     name: "시연 게스트",
     userId: "school-demo-guest",
     email: "demo@jipchatgo.com",
+    preferredRegionCode: "41117",
+    preferredRegionName: "경기 수원 영통구",
     isGuest: true,
     loginAt: new Date().toISOString(),
     rememberLogin: false
@@ -77,6 +80,7 @@ function clearSignupForm() {
   const userPasswordCheck = document.getElementById("userPasswordCheck");
   const userPhone = document.getElementById("userPhone");
   const userEmail = document.getElementById("userEmail");
+  const userRegion = document.getElementById("userRegion");
 
   if (userName) userName.value = "";
   if (userId) userId.value = "";
@@ -84,6 +88,25 @@ function clearSignupForm() {
   if (userPasswordCheck) userPasswordCheck.value = "";
   if (userPhone) userPhone.value = "";
   if (userEmail) userEmail.value = "";
+  if (userRegion) userRegion.value = "41117";
+}
+
+function populateRegionSelect() {
+  const userRegion = document.getElementById("userRegion");
+  if (!userRegion) return;
+
+  const regions = window.JipchatgoUserRegion?.regions || [
+    { name: "경기 수원 영통구", code: "41117" },
+    { name: "경기 용인 수지구", code: "41465" },
+    { name: "서울 강남구", code: "11680" },
+    { name: "서울 송파구", code: "11710" }
+  ];
+
+  userRegion.innerHTML = "";
+  regions.forEach(region => {
+    userRegion.add(new Option(region.name, region.code));
+  });
+  userRegion.value = "41117";
 }
 
 /* ==========================
@@ -117,6 +140,8 @@ function handleSignup(e) {
   const passwordCheck = document.getElementById("userPasswordCheck").value.trim();
   const phone = document.getElementById("userPhone").value.trim();
   const email = document.getElementById("userEmail").value.trim();
+  const preferredRegionCode = document.getElementById("userRegion")?.value || "41117";
+  const preferredRegionName = window.JipchatgoUserRegion?.getRegionName(preferredRegionCode) || "경기 수원 영통구";
   const message = document.getElementById("signupMessage");
 
   message.className = "member-message";
@@ -162,6 +187,8 @@ function handleSignup(e) {
     password,
     phone,
     email,
+    preferredRegionCode,
+    preferredRegionName,
     createdAt: new Date().toISOString()
   };
 
@@ -214,6 +241,8 @@ function handleLogin(e) {
     name: foundUser.name,
     userId: foundUser.userId,
     email: foundUser.email,
+    preferredRegionCode: foundUser.preferredRegionCode || "41117",
+    preferredRegionName: foundUser.preferredRegionName || "경기 수원 영통구",
     loginAt: new Date().toISOString(),
     rememberLogin
   };

@@ -417,12 +417,25 @@ td strong {
   border:1px solid #dce3ec;
   border-radius:14px;
   background:#fff;
-  font-weight:900
+  font-weight:900;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease
+}
+.sale-actions a:hover {
+  transform:translateY(-3px);
+  border-color:rgba(30,136,255,.35);
+  box-shadow:0 14px 28px rgba(15,23,42,.12)
+}
+.sale-actions a:active {
+  transform:translateY(-1px)
 }
 .sale-actions a:last-child {
   color:#fff;
   border:0;
   background:linear-gradient(135deg,#1e88ff,#17d4b3)
+}
+.sale-actions a:last-child:hover {
+  box-shadow:0 16px 32px rgba(30,136,255,.24);
+  filter:saturate(1.06)
 }
 @media(max-width:950px) {
   .compare-filter {
@@ -451,8 +464,12 @@ td strong {
     font-size:35px
   }
   .update-state {
-    width:max-content;
+    width:100%;
+    max-width:100%;
     margin-top:24px
+  }
+  .update-state span {
+    min-width:0
   }
   .compare-filter {
     margin:12px 0 0;
@@ -491,10 +508,17 @@ td strong {
     flex-direction:column
   }
   .sale-actions a {
+    justify-content:center;
     text-align:center
   }
 }
 @media(max-width:430px) {
+  .sale-hero h1 {
+    font-size:30px
+  }
+  .compare-filter label {
+    min-width:0
+  }
   .metric-grid {
     grid-template-columns:1fr
   }

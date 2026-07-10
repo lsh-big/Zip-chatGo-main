@@ -43,7 +43,7 @@ async function init() {
 function populateRegions() {
   const regionEl = $("#baseRegion");
   REGIONS.forEach(region => regionEl.add(new Option(region.name, region.code)));
-  regionEl.value = "41117";
+  regionEl.value = window.JipchatgoUserRegion?.getRegionCode("41117") || "41117";
 }
 
 function bindEvents() {

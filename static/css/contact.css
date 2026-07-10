@@ -448,7 +448,7 @@
     font-size: 14px;
   }
   .faq-answer p {
-    padding: 0 45px;
+    padding: 0 18px;
     font-size: 14px;
   }
   .inquiry-section {
@@ -461,5 +461,20 @@
   }
   .form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .support-hero h1 {
+    font-size: 30px;
+  }
+
+  .help-search input {
+    font-size: 13px;
+  }
+
+  .notice-list a {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

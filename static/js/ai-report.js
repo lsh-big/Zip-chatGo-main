@@ -1,336 +1,422 @@
-const aiMarketData= {
-  "강남구": {
-    score:82,
-    temp:76,
-    forecast:2.8,
-    trade:428,
-    confidence:91,
-    trend:[91,
-    92,
-    93,
-    94,
-    95,
-    96,
-    98,
-    99,
-    100,
-    102,
-    103,
-    105],
-    factors:[['매수 수요',
-    88,
-    1],
-    ['교통·학군',
-    92,
-    1],
-    ['대출 부담',
-    66,
-    -1],
-    ['매물 증가',
-    41,
-    -1]]
-  },
-  "서초구": {
-    score:79,
-    temp:72,
-    forecast:2.2,
-    trade:351,
-    confidence:89,
-    trend:[92,
-    93,
-    94,
-    95,
-    96,
-    97,
-    98,
-    99,
-    100,
-    101,
-    102,
-    104],
-    factors:[['학군 수요',
-    94,
-    1],
-    ['희소 매물',
-    83,
-    1],
-    ['가격 부담',
-    72,
-    -1],
-    ['금리 영향',
-    58,
-    -1]]
-  },
-  "송파구": {
-    score:86,
-    temp:81,
-    forecast:3.1,
-    trade:512,
-    confidence:93,
-    trend:[88,
-    90,
-    91,
-    92,
-    94,
-    95,
-    97,
-    99,
-    100,
-    102,
-    104,
-    106],
-    factors:[['거래 회복',
-    91,
-    1],
-    ['생활 인프라',
-    90,
-    1],
-    ['입주 물량',
-    52,
-    -1],
-    ['전세가 상승',
-    78,
-    1]]
-  },
-  "용산구": {
-    score:75,
-    temp:68,
-    forecast:1.9,
-    trade:196,
-    confidence:84,
-    trend:[94,
-    94,
-    95,
-    96,
-    97,
-    98,
-    99,
-    100,
-    100,
-    101,
-    102,
-    103],
-    factors:[['개발 기대',
-    89,
-    1],
-    ['교통 중심성',
-    96,
-    1],
-    ['거래 부족',
-    61,
-    -1],
-    ['고가 부담',
-    70,
-    -1]]
-  },
-  "마포구": {
-    score:84,
-    temp:78,
-    forecast:2.5,
-    trade:287,
-    confidence:90,
-    trend:[89,
-    90,
-    91,
-    93,
-    94,
-    95,
-    96,
-    98,
-    99,
-    101,
-    102,
-    104],
-    factors:[['직주근접',
-    94,
-    1],
-    ['생활 편의',
-    91,
-    1],
-    ['매물 감소',
-    76,
-    1],
-    ['가격 상승',
-    59,
-    -1]]
-  },
-  "성동구": {
-    score:88,
-    temp:84,
-    forecast:3.4,
-    trade:264,
-    confidence:92,
-    trend:[87,
-    89,
-    90,
-    92,
-    94,
-    95,
-    97,
-    99,
-    101,
-    103,
-    105,
-    107],
-    factors:[['선호도 상승',
-    93,
-    1],
-    ['신축 희소성',
-    88,
-    1],
-    ['가격 급등',
-    68,
-    -1],
-    ['거래 집중',
-    77,
-    1]]
-  },
-  "광진구": {
-    score:72,
-    temp:65,
-    forecast:1.7,
-    trade:218,
-    confidence:82,
-    trend:[91,
-    91,
-    92,
-    93,
-    94,
-    95,
-    96,
-    97,
-    98,
-    99,
-    100,
-    102],
-    factors:[['가격 경쟁력',
-    86,
-    1],
-    ['교통 개선',
-    79,
-    1],
-    ['거래 정체',
-    55,
-    -1],
-    ['공급 부담',
-    48,
-    -1]]
-  },
-  "강동구": {
-    score:83,
-    temp:80,
-    forecast:2.9,
-    trade:394,
-    confidence:88,
-    trend:[86,
-    88,
-    89,
-    91,
-    92,
-    94,
-    96,
-    97,
-    99,
-    101,
-    103,
-    105],
-    factors:[['신축 수요',
-    91,
-    1],
-    ['전세가율',
-    84,
-    1],
-    ['입주 물량',
-    64,
-    -1],
-    ['거래 증가',
-    87,
-    1]]
-  }
+const $ = selector => document.querySelector(selector);
+
+const REGIONS = [
+  ["서울 종로구", "11110"], ["서울 중구", "11140"], ["서울 용산구", "11170"],
+  ["서울 성동구", "11200"], ["서울 광진구", "11215"], ["서울 동대문구", "11230"],
+  ["서울 중랑구", "11260"], ["서울 성북구", "11290"], ["서울 강북구", "11305"],
+  ["서울 도봉구", "11320"], ["서울 노원구", "11350"], ["서울 은평구", "11380"],
+  ["서울 서대문구", "11410"], ["서울 마포구", "11440"], ["서울 양천구", "11470"],
+  ["서울 강서구", "11500"], ["서울 구로구", "11530"], ["서울 금천구", "11545"],
+  ["서울 영등포구", "11560"], ["서울 동작구", "11590"], ["서울 관악구", "11620"],
+  ["서울 서초구", "11650"], ["서울 강남구", "11680"], ["서울 송파구", "11710"],
+  ["서울 강동구", "11740"],
+  ["경기 수원 장안구", "41111"], ["경기 수원 권선구", "41113"], ["경기 수원 팔달구", "41115"],
+  ["경기 수원 영통구", "41117"], ["경기 성남 수정구", "41131"], ["경기 성남 중원구", "41133"],
+  ["경기 성남 분당구", "41135"], ["경기 의정부시", "41150"], ["경기 안양 만안구", "41171"],
+  ["경기 안양 동안구", "41173"], ["경기 부천시", "41190"], ["경기 광명시", "41210"],
+  ["경기 평택시", "41220"], ["경기 동두천시", "41250"], ["경기 안산 상록구", "41271"],
+  ["경기 안산 단원구", "41273"], ["경기 고양 덕양구", "41281"], ["경기 고양 일산동구", "41285"],
+  ["경기 고양 일산서구", "41287"], ["경기 과천시", "41290"], ["경기 구리시", "41310"],
+  ["경기 남양주시", "41360"], ["경기 오산시", "41370"], ["경기 시흥시", "41390"],
+  ["경기 군포시", "41410"], ["경기 의왕시", "41430"], ["경기 하남시", "41450"],
+  ["경기 용인 처인구", "41461"], ["경기 용인 기흥구", "41463"], ["경기 용인 수지구", "41465"],
+  ["경기 파주시", "41480"], ["경기 이천시", "41500"], ["경기 안성시", "41550"],
+  ["경기 김포시", "41570"], ["경기 화성시", "41590"], ["경기 광주시", "41610"],
+  ["경기 양주시", "41630"], ["경기 포천시", "41650"], ["경기 여주시", "41670"],
+  ["경기 연천군", "41800"], ["경기 가평군", "41820"], ["경기 양평군", "41830"]
+].map(([name, code]) => ({ name, code }));
+
+const state = {
+  summaries: new Map(),
+  lastSummary: null
 };
-const $=s=>document.querySelector(s),regionEl=$("#regionFilter"),regions=Object.keys(aiMarketData);
-regions.forEach(r=>regionEl.add(new Option(r,r)));
-regionEl.value="송파구";
-function update() {
-  const name=regionEl.value,
-  d=aiMarketData[name],
-  housing=$("#housingFilter").value,
-  period=Number($("#periodFilter").value),
-  modifier=housing==='officetel'?.76:housing==='villa'?.63:1,
-  score=Math.round(d.score*modifier+(1-modifier)*68),
-  forecast=(d.forecast*modifier*(period/6)).toFixed(1),
-  temp=Math.round(d.temp*modifier);
-  $("#marketTemperature").textContent=`${temp}℃`;
-  $("#temperatureText").textContent=temp>=80?'매수 문의가 활발해요':temp>=70?'완만한 회복 흐름':'관망세가 우세해요';
-  $("#priceForecast").textContent=`+${forecast}%`;
-  $("#forecastRange").textContent=`향후 ${period}개월 예상 범위`;
-  $("#tradeSignal").textContent=d.trade>=400?'활발':'보통';
-  $("#tradeText").textContent=`월 ${Math.round(d.trade*modifier)}건 신고`;
-  $("#confidence").textContent=`${Math.round(d.confidence*modifier+(1-modifier)*75)}%`;
-  $("#marketScore").textContent=score;
-  $("#scoreRing").style.setProperty('--score',`${score}%`);
-  $("#marketSummary").textContent=`${name} ${$("#housingFilter").selectedOptions[0].text} 시장은 ${temp>=75?'수요 회복과 가격 상승 신호가 함께 나타나는 구간':'매수자와 매도자 모두 관망하는 안정 구간'}입니다. 향후 ${period}개월은 ${forecast}% 내외의 변동 가능성이 있습니다.`;
-  renderChart(d.trend,period,Number(forecast));
-  renderFactors(d.factors);
-  renderStrategies(name,d,score);
-  renderSignals(name,d);
-  tick()
+
+init();
+
+function init() {
+  populateRegionSelect();
+  bindEvents();
+  update();
+  setInterval(tick, 1000);
 }
-function renderChart(actual,period,forecast) {
-  const svg=$("#forecastChart"),
-  w=760,
-  h=300,
-  p=42,
-  future=Array.from( {
-    length:period
-  },(_,i)=>actual.at(-1)*(1+(forecast/100)*(i+1)/period)),
-  series=[...actual,
-  ...future],
-  min=Math.min(...series)-5,
-  max=Math.max(...series)+5,
-  pts=(arr,start=0)=>arr.map((v,i)=>`${p+(i+start)*(w-p*2)/(series.length-1)},${h-p-(v-min)/(max-min)*(h-p*2)}`).join(' ');
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  svg.innerHTML=`<g class="grid">${[0,1,2,3,4].map(i=>{const y=p+i*(h-p*2)/4;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}"/><text x="8" y="${y+4}">${Math.round(max-i*(max-min)/4)}</text>`}).join('')}</g><polyline class="line base" points="${pts(actual)}"/><polyline class="line compare forecast" points="${pts([actual.at(-1),...future],actual.length-1)}"/>`
+
+function populateRegionSelect() {
+  const regionEl = $("#regionFilter");
+  const params = new URLSearchParams(window.location.search);
+  const selectedRegion = params.get("region")
+    || window.JipchatgoUserRegion?.getRegionCode("41117")
+    || "41117";
+
+  REGIONS.forEach(region => {
+    regionEl.add(new Option(region.name, region.code));
+  });
+
+  regionEl.value = REGIONS.some(region => region.code === selectedRegion) ? selectedRegion : "41117";
 }
+
+function bindEvents() {
+  $("#analyzeBtn").addEventListener("click", update);
+  $("#regionFilter").addEventListener("change", update);
+  $("#housingFilter").addEventListener("change", renderFromLastSummary);
+  $("#areaFilter").addEventListener("change", renderFromLastSummary);
+  $("#periodFilter").addEventListener("change", renderFromLastSummary);
+}
+
+async function update() {
+  const regionCode = $("#regionFilter").value;
+  const month = getTargetMonth();
+
+  try {
+    setLoading();
+    const summary = await getSummary(regionCode, month);
+    state.lastSummary = summary;
+    renderReport(summary);
+    setNotice(`${summary.regionName} ${formatMonth(summary.dealYmd)} 국토교통부 실거래가 API 기준 분석입니다.`);
+  } catch (error) {
+    console.error(error);
+    renderError(error);
+  } finally {
+    tick();
+  }
+}
+
+function renderFromLastSummary() {
+  if (state.lastSummary) renderReport(state.lastSummary);
+}
+
+async function getSummary(regionCode, month) {
+  const cacheKey = `${regionCode}-${month}`;
+  if (state.summaries.has(cacheKey)) return state.summaries.get(cacheKey);
+
+  const apiBase = getApiBase();
+  const res = await fetch(`${apiBase}/api/market/summary?region=${encodeURIComponent(regionCode)}&month=${encodeURIComponent(month)}`);
+  const data = await res.json();
+
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || "시장 데이터를 불러오지 못했습니다.");
+  }
+
+  data.regionCode = regionCode;
+  data.regionName = getRegionName(regionCode);
+  state.summaries.set(cacheKey, data);
+  return data;
+}
+
+function renderReport(summary) {
+  const model = buildReportModel(summary);
+
+  $("#marketTemperature").textContent = `${model.temperature}도`;
+  $("#temperatureText").textContent = model.temperatureText;
+  $("#priceForecast").textContent = formatSignedPercent(model.forecastRate);
+  $("#forecastRange").textContent = `향후 ${model.period}개월 예상 범위`;
+  $("#tradeSignal").textContent = model.tradeSignal;
+  $("#tradeText").textContent = `${Number(model.primaryCount).toLocaleString()}건 거래`;
+  $("#confidence").textContent = `${model.confidence}%`;
+  $("#marketScore").textContent = model.score;
+  $("#scoreRing").style.setProperty("--score", `${model.score}%`);
+  $("#marketSummary").textContent = model.summaryText;
+
+  renderChart(model.chartBase, model.period, model.forecastRate);
+  renderFactors(model.factors);
+  renderStrategies(model);
+  renderSignals(model);
+}
+
+function buildReportModel(summary) {
+  const transactionType = $("#housingFilter").value;
+  const transactionLabel = $("#housingFilter").selectedOptions[0]?.textContent.trim() || "매매";
+  const areaRatio = getAreaRatio();
+  const period = Number($("#periodFilter").value || 6);
+  const isRent = transactionType === "rent";
+
+  const saleRate = Number(summary.saleChangeRate || 0);
+  const rentRate = Number(summary.jeonseChangeRate || 0);
+  const volumeRate = Number(summary.volumeChangeRate || 0);
+  const rentVolumeRate = Number(summary.rentVolumeChangeRate || 0);
+  const tradeCount = Math.round(Number(summary.tradeCount || 0));
+  const rentCount = Math.round(Number(summary.rentCount || 0));
+  const saleAvg = Math.round(Number(summary.saleAvg || 0) * areaRatio);
+  const jeonseAvg = Math.round(Number(summary.jeonseAvgDeposit || 0) * areaRatio);
+  const primaryRate = isRent ? rentRate : saleRate;
+  const primaryVolumeRate = isRent ? rentVolumeRate : volumeRate;
+  const primaryCount = isRent ? rentCount : tradeCount;
+  const primaryAvg = isRent ? jeonseAvg : saleAvg;
+
+  const momentum = clamp((primaryRate * 5) + (primaryVolumeRate * 0.25) + 50, 0, 100);
+  const liquidity = clamp(50 + primaryVolumeRate + Math.min(primaryCount / 12, 28), 0, 100);
+  const rentPressure = clamp(50 + (rentRate * 6) + (rentVolumeRate * 0.2), 0, 100);
+  const priceBurden = clamp(35 + Math.min(primaryAvg / 1800, 38) + Math.max(primaryRate, 0) * 2, 0, 100);
+
+  const score = Math.round(clamp((momentum * 0.36) + (liquidity * 0.24) + (rentPressure * 0.2) + ((100 - priceBurden) * 0.2), 0, 100));
+  const temperature = Math.round(clamp(score + Math.max(primaryRate, -5) * 1.3, 0, 100));
+  const forecastRate = Number((clamp((primaryRate * 0.65) + (primaryVolumeRate * 0.05), -8, 8) * (period / 6)).toFixed(1));
+  const confidence = Math.round(clamp(62 + Math.min(primaryCount / 18, 24) - (summary.source === "demo" ? 18 : 0), 45, 94));
+  const tradeSignal = primaryVolumeRate >= 15 ? "활발" : primaryVolumeRate <= -15 ? "둔화" : "보통";
+
+  return {
+    summary,
+    regionName: summary.regionName,
+    transactionType,
+    transactionLabel,
+    isRent,
+    period,
+    saleRate,
+    rentRate,
+    volumeRate,
+    rentVolumeRate,
+    primaryRate,
+    primaryVolumeRate,
+    tradeCount,
+    rentCount,
+    primaryCount,
+    saleAvg,
+    jeonseAvg,
+    primaryAvg,
+    score,
+    temperature,
+    forecastRate,
+    confidence,
+    tradeSignal,
+    temperatureText: makeTemperatureText(temperature, isRent),
+    summaryText: makeSummaryText(summary, transactionLabel, period, score, forecastRate, tradeSignal, primaryAvg, primaryRate, primaryCount, isRent),
+    chartBase: makeChartBase(primaryAvg, primaryRate),
+    factors: [
+      [isRent ? "전월세 보증금 흐름" : "매매가격 흐름", Math.round(momentum), primaryRate >= 0 ? 1 : -1],
+      [isRent ? "전월세 거래량 신호" : "매매 거래량 신호", Math.round(liquidity), primaryVolumeRate >= 0 ? 1 : -1],
+      ["전세 수요 압력", Math.round(rentPressure), rentRate >= 0 ? 1 : -1],
+      ["가격 부담", Math.round(priceBurden), priceBurden >= 65 ? -1 : 1]
+    ]
+  };
+}
+
+function makeTemperatureText(temperature, isRent) {
+  if (isRent) {
+    if (temperature >= 80) return "전월세 수요와 보증금 압력이 함께 높은 구간입니다.";
+    if (temperature >= 65) return "전월세 거래와 보증금 흐름을 함께 관찰할 구간입니다.";
+    return "전월세 관망세가 우세해 최근 계약 조건 확인이 중요합니다.";
+  }
+
+  if (temperature >= 80) return "매수 문의와 가격 압력이 함께 높은 구간입니다.";
+  if (temperature >= 65) return "거래와 가격 흐름을 함께 관찰할 구간입니다.";
+  return "관망세가 우세해 가격 확인이 중요합니다.";
+}
+
+function makeSummaryText(summary, transactionLabel, period, score, forecastRate, tradeSignal, primaryAvg, primaryRate, primaryCount, isRent) {
+  const direction = forecastRate > 0.5 ? "상승 가능성" : forecastRate < -0.5 ? "하락 가능성" : "보합 가능성";
+  const avgLabel = isRent ? "평균 전월세 보증금" : "평균 매매가";
+  return `${summary.regionName} ${transactionLabel} 시장은 ${avgLabel} ${money(primaryAvg)}, 거래 ${primaryCount.toLocaleString()}건, 전월 대비 ${formatSignedPercent(primaryRate)} 흐름입니다. 거래량은 ${tradeSignal} 상태이며, 현재 종합 점수는 ${score}점입니다. 향후 ${period}개월은 ${formatSignedPercent(forecastRate)} 수준의 ${direction}을 참고할 수 있습니다.`;
+}
+
+function makeChartBase(currentValue, changeRate) {
+  const current = Number(currentValue || 0) || 100;
+  const rate = Number(changeRate || 0);
+  const previous = rate === -100 ? current : Math.round(current / (1 + rate / 100)) || current;
+  const steps = 6;
+
+  return Array.from({ length: steps }, (_, index) => {
+    const ratio = steps === 1 ? 1 : index / (steps - 1);
+    return Math.round(previous + ((current - previous) * ratio));
+  });
+}
+
+function renderChart(actual, period, forecast) {
+  const svg = $("#forecastChart");
+  const w = 760;
+  const h = 300;
+  const p = 42;
+  const last = actual.at(-1) || 100;
+  const future = Array.from({ length: period }, (_, index) => last * (1 + (forecast / 100) * (index + 1) / period));
+  const series = [...actual, ...future];
+  const min = Math.min(...series) * 0.96;
+  const max = Math.max(...series) * 1.04;
+  const xStep = (w - p * 2) / Math.max(series.length - 1, 1);
+  const yFor = value => h - p - ((value - min) / Math.max(max - min, 1)) * (h - p * 2);
+  const points = (arr, start = 0) => arr.map((value, index) => `${p + (index + start) * xStep},${yFor(value)}`).join(" ");
+
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `
+    <g class="grid">
+      ${[0, 1, 2, 3, 4].map(index => {
+        const y = p + index * (h - p * 2) / 4;
+        const label = Math.round(max - index * (max - min) / 4).toLocaleString();
+        return `<line x1="${p}" y1="${y}" x2="${w - p}" y2="${y}"/><text x="8" y="${y + 4}">${label}</text>`;
+      }).join("")}
+    </g>
+    <polyline class="line base" points="${points(actual)}"/>
+    <polyline class="line compare forecast" points="${points([last, ...future], actual.length - 1)}"/>
+  `;
+}
+
 function renderFactors(factors) {
-  $("#factorGrid").innerHTML=factors.map(([name,value,direction])=>`<article><div><span>${name}</span><b class="${direction>0?'up':'down'}">${direction>0?'상승':'하락'} 요인</b></div><strong>${value}<small>점</small></strong><div class="factor-bar"><i class="${direction>0?'positive':'negative'}" style="width:${value}%"></i></div><p>시장 영향도 ${value>=85?'매우 높음':value>=70?'높음':'보통'}</p></article>`).join('')
+  $("#factorGrid").innerHTML = factors.map(([name, value, direction]) => `
+    <article>
+      <div>
+        <span>${escapeHtml(name)}</span>
+        <b class="${direction > 0 ? "up" : "down"}">${direction > 0 ? "상승" : "하락"} 요인</b>
+      </div>
+      <strong>${value}<small>점</small></strong>
+      <div class="factor-bar"><i class="${direction > 0 ? "positive" : "negative"}" style="width:${value}%"></i></div>
+      <p>시장 영향도 ${value >= 85 ? "매우 높음" : value >= 70 ? "높음" : "보통"}</p>
+    </article>
+  `).join("");
 }
-function renderStrategies(name,d,score) {
-  const buyers=[`${name} 최근 실거래가와 호가 차이를 먼저 비교하세요.`,
-  `대출 원리금과 관리비를 포함한 월 부담액을 계산하세요.`,
-  score>=82?'급매물은 빠르게 소진될 수 있어 알림을 활용하세요.':'가격 협상 여지가 있으므로 충분히 비교하세요.'];
-  const risks=[`금리 변동 시 대출 가능 금액이 달라질 수 있습니다.`,
-  `단기 상승률만 보고 계약하지 말고 거래량을 함께 확인하세요.`,
-  `개별 단지의 입주 물량과 권리관계를 반드시 확인하세요.`];
-  const draw=(id,list)=>$(id).innerHTML=list.map((x,i)=>`<li><b>${i+1}</b><span>${x}</span></li>`).join('');
-  draw('#buyerStrategy',buyers);
-  draw('#riskStrategy',risks)
+
+function renderStrategies(model) {
+  const buyers = model.isRent ? [
+    `${model.regionName} 최근 전월세 실거래 보증금과 월세 조건을 먼저 비교하세요.`,
+    `평균 보증금 ${money(model.jeonseAvg)} 기준으로 월세, 관리비, 갱신 조건까지 함께 계산하세요.`,
+    model.score >= 78 ? "전월세 수요 신호가 강하므로 선호 단지는 빠르게 계약 조건을 확인하세요." : "관망 구간이므로 같은 예산의 인접 지역과 보증금 조건을 함께 비교하세요."
+  ] : [
+    `${model.regionName} 최근 매매 실거래가와 호가 차이를 먼저 비교하세요.`,
+    `평균 매매가 ${money(model.saleAvg)} 기준으로 대출, 세금, 관리비를 포함한 총 부담액을 계산하세요.`,
+    model.score >= 78 ? "상승 신호가 강하므로 선호 단지는 빠르게 조건을 확인하세요." : "관망 구간이므로 같은 예산의 인접 지역도 함께 비교하세요."
+  ];
+  const risks = model.isRent ? [
+    `전월세 거래량 변화율이 ${formatSignedPercent(model.rentVolumeRate)}라서 단기 수요 변화에 주의해야 합니다.`,
+    `보증금 변화율은 ${formatSignedPercent(model.rentRate)}입니다. 월세 전환 조건과 갱신 가능성을 함께 확인하세요.`,
+    "개별 단지의 입주 물량, 권리관계, 보증보험 가능 여부는 계약 전 별도로 확인하세요."
+  ] : [
+    `매매 거래량 변화율이 ${formatSignedPercent(model.volumeRate)}라서 단기 유동성 변화에 주의해야 합니다.`,
+    `매매가격 변화율은 ${formatSignedPercent(model.saleRate)}입니다. 대출 가능 금액과 자금 계획을 함께 확인하세요.`,
+    "개별 단지의 입주 물량, 권리관계, 대출 가능 금액은 계약 전 별도로 확인하세요."
+  ];
+  drawList("#buyerStrategy", buyers);
+  drawList("#riskStrategy", risks);
 }
-function renderSignals(name,d) {
-  const signals=[["방금 전",
-  "거래량",
-  `${name} 거래량이 전월 동기 대비 ${d.score>80?'증가':'보합'} 흐름입니다.`,
-  "ti-chart-bar"],
-  ["12분 전",
-  "가격",
-  `84㎡ 평균 실거래가가 최근 3개월 이동평균을 상회했습니다.`,
-  "ti-trending-up"],
-  ["35분 전",
-  "전세",
-  `전세 문의량과 전세가율이 완만하게 회복되고 있습니다.`,
-  "ti-home-dollar"],
-  ["오늘",
-  "정책",
-  `대출·세금 조건은 계약 전 최신 기준을 확인해야 합니다.`,
-  "ti-building-bank"]];
-  $("#signalRegion").textContent=name;
-  $("#signalFeed").innerHTML=signals.map(s=>`<article><i class="ti ${s[3]}"></i><div><span>${s[0]} · ${s[1]}</span><p>${s[2]}</p></div></article>`).join('')
+
+function renderSignals(model) {
+  const summary = model.summary;
+  const firstTrade = summary.sampleTradeList?.[0];
+  const firstRent = summary.sampleRentList?.[0];
+  const signals = model.isRent ? [
+    ["방금", "전월세", `${summary.regionName} 평균 보증금은 ${money(model.jeonseAvg)}이며 전월 대비 ${formatSignedPercent(model.rentRate)}입니다.`, "ti-home-dollar"],
+    ["최근", "거래량", `전월세 ${model.rentCount.toLocaleString()}건, 전월 대비 ${formatSignedPercent(model.rentVolumeRate)} 흐름입니다.`, "ti-activity"],
+    ["참고", "매매", `같은 지역 평균 매매가는 ${money(model.saleAvg)}이며 전월 대비 ${formatSignedPercent(model.saleRate)}입니다.`, "ti-chart-bar"],
+    ["샘플", "전월세", firstRent ? `${firstRent.dong} ${firstRent.aptName} 보증금 ${money(firstRent.deposit)} / 월세 ${Number(firstRent.monthlyRent || 0).toLocaleString()}만원` : "표시할 전월세 실거래 샘플이 없습니다.", "ti-key"],
+    ["샘플", "매매", firstTrade ? `${firstTrade.dong} ${firstTrade.aptName} ${firstTrade.area}㎡ ${money(firstTrade.amount)}` : "표시할 매매 실거래 샘플이 없습니다.", "ti-building-estate"]
+  ] : [
+    ["방금", "매매", `${summary.regionName} 평균 매매가는 ${money(model.saleAvg)}이며 전월 대비 ${formatSignedPercent(model.saleRate)}입니다.`, "ti-chart-bar"],
+    ["최근", "거래량", `매매 ${model.tradeCount.toLocaleString()}건, 전월 대비 ${formatSignedPercent(model.volumeRate)} 흐름입니다.`, "ti-activity"],
+    ["참고", "전월세", `평균 전월세 보증금은 ${money(model.jeonseAvg)}이며 전월 대비 ${formatSignedPercent(model.rentRate)}입니다.`, "ti-home-dollar"],
+    ["샘플", "매매", firstTrade ? `${firstTrade.dong} ${firstTrade.aptName} ${firstTrade.area}㎡ ${money(firstTrade.amount)}` : "표시할 매매 실거래 샘플이 없습니다.", "ti-building-estate"],
+    ["샘플", "전월세", firstRent ? `${firstRent.dong} ${firstRent.aptName} 보증금 ${money(firstRent.deposit)} / 월세 ${Number(firstRent.monthlyRent || 0).toLocaleString()}만원` : "표시할 전월세 실거래 샘플이 없습니다.", "ti-key"]
+  ];
+
+  $("#signalRegion").textContent = model.regionName;
+  $("#signalFeed").innerHTML = signals.map(([time, label, text, icon]) => `
+    <article>
+      <i class="ti ${icon}"></i>
+      <div>
+        <span>${escapeHtml(time)} · ${escapeHtml(label)}</span>
+        <p>${escapeHtml(text)}</p>
+      </div>
+    </article>
+  `).join("");
 }
+
+function drawList(selector, list) {
+  $(selector).innerHTML = list.map((text, index) => `<li><b>${index + 1}</b><span>${escapeHtml(text)}</span></li>`).join("");
+}
+
+function setLoading() {
+  $("#marketTemperature").textContent = "-";
+  $("#temperatureText").textContent = "실거래가 API 데이터를 불러오는 중입니다.";
+  $("#priceForecast").textContent = "-";
+  $("#forecastRange").textContent = "-";
+  $("#tradeSignal").textContent = "-";
+  $("#tradeText").textContent = "-";
+  $("#confidence").textContent = "-";
+  $("#marketScore").textContent = "-";
+  $("#marketSummary").textContent = "분석 데이터를 불러오는 중입니다.";
+  setNotice("국토교통부 실거래가 API 데이터를 불러오는 중입니다.");
+}
+
+function renderError(error) {
+  $("#marketTemperature").textContent = "확인 필요";
+  $("#temperatureText").textContent = "서버 실행 상태 또는 공공데이터 인증키를 확인해 주세요.";
+  $("#priceForecast").textContent = "-";
+  $("#forecastRange").textContent = "-";
+  $("#tradeSignal").textContent = "오류";
+  $("#tradeText").textContent = "-";
+  $("#confidence").textContent = "-";
+  $("#marketScore").textContent = "-";
+  $("#marketSummary").textContent = error.message || "시장 데이터를 불러오지 못했습니다.";
+  $("#factorGrid").innerHTML = "";
+  $("#buyerStrategy").innerHTML = "";
+  $("#riskStrategy").innerHTML = "";
+  $("#signalFeed").innerHTML = "";
+  setNotice("API 데이터를 불러오지 못했습니다. 서버 또는 인증키 상태를 확인해 주세요.");
+}
+
+function setNotice(text) {
+  const notice = document.querySelector(".data-notice span");
+  if (notice) notice.textContent = text;
+}
+
+function getAreaRatio() {
+  const value = $("#areaFilter").value;
+  if (value === "59") return 0.7;
+  if (value === "84") return 1;
+  if (value === "114") return 1.36;
+  return 1;
+}
+
+function getTargetMonth() {
+  const params = new URLSearchParams(window.location.search);
+  if (/^\d{6}$/.test(params.get("month") || "")) return params.get("month");
+
+  const today = new Date();
+  today.setMonth(today.getMonth() - 1);
+  return `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function getApiBase() {
+  if (window.location.protocol === "file:") return "http://localhost:3000";
+  if (window.location.port && window.location.port !== "3000") return "http://localhost:3000";
+  return "";
+}
+
+function getRegionName(code) {
+  return REGIONS.find(region => region.code === code)?.name || `${code} 지역`;
+}
+
+function formatMonth(ymd) {
+  if (!/^\d{6}$/.test(String(ymd || ""))) return "-";
+  return `${ymd.slice(0, 4)}년 ${Number(ymd.slice(4, 6))}월`;
+}
+
+function formatSignedPercent(value) {
+  const num = Number(value || 0);
+  const sign = num > 0 ? "+" : "";
+  return `${sign}${num.toFixed(Math.abs(num) % 1 ? 1 : 0)}%`;
+}
+
+function money(value) {
+  const num = Number(value || 0);
+  if (!num) return "-";
+  if (num >= 10000) {
+    const eok = Math.floor(num / 10000);
+    const man = num % 10000;
+    return man ? `${eok}억 ${man.toLocaleString()}만원` : `${eok}억원`;
+  }
+  return `${num.toLocaleString()}만원`;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function tick() {
-  $("#updatedAt").textContent=new Date().toLocaleTimeString('ko-KR', {
-    hour12:false
-  })
+  $("#updatedAt").textContent = new Date().toLocaleTimeString("ko-KR", {
+    hour12: false
+  });
 }
-$("#analyzeBtn").addEventListener('click',update);
-update();
-setInterval(tick,1000);

@@ -119,7 +119,8 @@
   color: #1E88FF;
 }
 
-.input-box input {
+.input-box input,
+.input-box select {
   flex: 1;
   height: 100%;
   border: none;
@@ -131,6 +132,10 @@
 
 .input-box input::placeholder {
   color: #94A3B8;
+}
+
+.input-box select {
+  cursor: pointer;
 }
 
 .input-box:focus-within {

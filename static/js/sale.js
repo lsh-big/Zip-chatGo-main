@@ -49,8 +49,9 @@ function populateRegionSelects() {
     compareSelect.add(new Option(region.name, region.code));
   });
 
-  baseSelect.value = "41117";
-  compareSelect.value = "41465";
+  const baseRegion = window.JipchatgoUserRegion?.getRegionCode("41117") || "41117";
+  baseSelect.value = baseRegion;
+  compareSelect.value = window.JipchatgoUserRegion?.getCompareRegionCode(baseRegion, "41465") || "41465";
 }
 
 function bindEvents() {

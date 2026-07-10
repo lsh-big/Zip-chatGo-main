@@ -454,7 +454,7 @@ body {
     right:16px;
     top:90px;
     bottom:16px;
-    width:285px;
+    width:min(285px, calc(100vw - 32px));
     transform:translateX(330px);
     transition:.3s
   }
@@ -476,7 +476,7 @@ body {
     top:8px
   }
   .main-header .logo img {
-    height:68px
+    height:44px
   }
   .demo-status {
     font-size:9px
@@ -509,5 +509,17 @@ body {
   }
   .chat-composer {
     margin:0 9px 9px
+  }
+}
+
+@media(max-width:430px) {
+  .message-content {
+    max-width:92%
+  }
+  .quick-replies button {
+    white-space:normal
+  }
+  .chat-input input {
+    font-size:13px
   }
 }
