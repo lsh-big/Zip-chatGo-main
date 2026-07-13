@@ -40,17 +40,31 @@
     const type = $("#brokerageType").value;
     const price = number("#brokeragePrice");
     const monthly = number("#monthlyRent");
-    const base = type === "rent" ? price + monthly * 100 : price;
-    const rule = getBrokerageRule(type, base);
+    const base = type === "monthly" ? price + monthly * 100 : price;
+    const rule = getBrokerageRule(type === "sale" ? "sale" : "rent", base);
     const fee = Math.min(Math.round(base * rule.rate), rule.cap || Infinity);
+    const label = type === "monthly" ? "월세 환산금액" : type === "jeonse" ? "전세 보증금" : "매매금액";
 
-    $("#monthlyRent").disabled = type !== "rent";
+    $("#monthlyRent").disabled = type !== "monthly";
     $("#brokerageFee").textContent = money(fee);
-    $("#brokerageInfo").textContent = `${type === "rent" ? "전월세 환산금액" : "매매금액"} ${money(base)} 기준, 상한요율 ${(rule.rate * 100).toFixed(1)}%를 적용했습니다.`;
+    $("#brokerageInfo").textContent = `${label} ${money(base)} 기준, 상한요율 ${(rule.rate * 100).toFixed(1)}%를 적용했습니다.`;
     return { fee, base };
   }
 
   function calculateAcquisition() {
+    const type = $("#brokerageType").value;
+    const isSale = type === "sale";
+    const acquisitionInputs = document.querySelectorAll("#acquisition input, #acquisition select");
+    acquisitionInputs.forEach(el => {
+      el.disabled = !isSale;
+    });
+
+    if (!isSale) {
+      $("#acquisitionTax").textContent = "0만원";
+      $("#acquisitionInfo").textContent = "취득세는 매매 거래일 때만 계산됩니다.";
+      return { total: 0, rate: 0 };
+    }
+
     const price = number("#homePrice");
     const houseCount = $("#houseCount").value;
     const area = $("#homeArea").value;

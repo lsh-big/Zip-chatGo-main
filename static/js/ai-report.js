@@ -37,7 +37,7 @@ function init() {
   populateRegionSelect();
   bindEvents();
   update();
-  setInterval(tick, 1000);
+
 }
 
 function populateRegionSelect() {

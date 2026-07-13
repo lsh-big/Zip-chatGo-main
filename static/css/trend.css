@@ -15,7 +15,7 @@ body {
    Header - 메인화면과 동일
 =========================== */
 
-.main-header {
+ .main-header {
   position: fixed;
   top: 18px;
   left: 50%;
@@ -320,6 +320,12 @@ body {
   border-radius: 30px;
   background: rgba(255,255,255,.82);
   box-shadow: 0 18px 45px rgba(17,45,78,.08);
+  transition: .28s ease;
+}
+
+.trend-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px rgba(30,136,255,.16);
 }
 
 .panel-label {

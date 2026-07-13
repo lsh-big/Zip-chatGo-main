@@ -9,10 +9,31 @@ document.querySelectorAll(".quick-tags button").forEach(tag => {
   });
 });
 
+function isLoggedIn() {
+  return Boolean(localStorage.getItem("jipchatgoLoginUser"));
+}
+
+function redirectToLoginIfNeeded(event) {
+  if (!isLoggedIn()) {
+    event.preventDefault();
+    window.location.href = "/templates/member/login.html";
+  }
+}
+
+document.querySelectorAll(".feature-link").forEach(link => {
+  link.addEventListener("click", redirectToLoginIfNeeded);
+});
+
 const conversationInput = document.querySelector(".ai-search-box input");
 const conversationButton = document.querySelector(".ai-search-box button");
 
-function startDemoConversation() {
+function startDemoConversation(event) {
+  if (!isLoggedIn()) {
+    event?.preventDefault();
+    window.location.href = "/templates/member/login.html";
+    return;
+  }
+
   const firstMessage = conversationInput?.value.trim();
   if (firstMessage) sessionStorage.setItem("jipchatgoFirstMessage", firstMessage);
   location.href = "/templates/ai/chat.html";
@@ -20,5 +41,5 @@ function startDemoConversation() {
 
 conversationButton?.addEventListener("click", startDemoConversation);
 conversationInput?.addEventListener("keydown", event => {
-  if (event.key === "Enter") startDemoConversation();
+  if (event.key === "Enter") startDemoConversation(event);
 });

@@ -39,7 +39,6 @@ function init() {
   normalizeFilters();
   bindEvents();
   update();
-  setInterval(tick, 1000);
 }
 
 function populateOriginSelect() {

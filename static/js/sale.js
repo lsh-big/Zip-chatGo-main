@@ -37,7 +37,6 @@ async function init() {
   populateRegionSelects();
   bindEvents();
   await updateDashboard();
-  setInterval(updateTime, 1000);
 }
 
 function populateRegionSelects() {

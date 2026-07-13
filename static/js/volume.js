@@ -37,7 +37,6 @@ async function init() {
   populateRegions();
   bindEvents();
   await update();
-  setInterval(tick, 1000);
 }
 
 function populateRegions() {

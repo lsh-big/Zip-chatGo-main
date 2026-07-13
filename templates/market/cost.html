@@ -38,9 +38,9 @@
           </div>
         </div>
         <div class="cost-form">
-          <label><span>거래유형</span><select id="brokerageType"><option value="sale">매매</option><option value="rent">전월세</option></select></label>
-          <label><span>거래금액</span><input id="brokeragePrice" type="number" value="60000" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="brokeragePrice">-</em></label>
-          <label><span>월세</span><input id="monthlyRent" type="number" value="0" min="0" step="10"><small>만원</small><em class="amount-preview" data-amount-preview-for="monthlyRent">-</em></label>
+          <label><span>거래유형</span><select id="brokerageType"><option value="sale">매매</option><option value="jeonse">전세</option><option value="monthly">월세</option></select></label>
+          <label><span>보증금/거래금액</span><input id="brokeragePrice" type="number" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="brokeragePrice">-</em></label>
+          <label><span>월세</span><input id="monthlyRent" type="number" min="0" step="10"><small>만원</small><em class="amount-preview" data-amount-preview-for="monthlyRent">-</em></label>
         </div>
         <div class="cost-result">
           <span>예상 상한 수수료</span>
@@ -58,7 +58,7 @@
           </div>
         </div>
         <div class="cost-form">
-          <label><span>주택가격</span><input id="homePrice" type="number" value="60000" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="homePrice">-</em></label>
+          <label><span>주택가격</span><input id="homePrice" type="number" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="homePrice">-</em></label>
           <label><span>보유 주택 수</span><select id="houseCount"><option value="1">1주택</option><option value="2">2주택</option><option value="3">3주택 이상</option></select></label>
           <label><span>전용면적</span><select id="homeArea"><option value="small">85㎡ 이하</option><option value="large">85㎡ 초과</option></select></label>
         </div>
@@ -78,9 +78,9 @@
           </div>
         </div>
         <div class="cost-form">
-          <label><span>매매가</span><input id="budgetPrice" type="number" value="60000" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="budgetPrice">-</em></label>
-          <label><span>대출예정액</span><input id="loanPlan" type="number" value="30000" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="loanPlan">-</em></label>
-          <label><span>기타비용 <b class="label-hint">(등기·법무사·이사비 등)</b></span><input id="extraCost" type="number" value="500" min="0" step="100"><small>만원</small><em class="amount-preview" data-amount-preview-for="extraCost">-</em></label>
+          <label><span>매매가</span><input id="budgetPrice" type="number" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="budgetPrice">-</em></label>
+          <label><span>대출예정액</span><input id="loanPlan" type="number" min="0" step="1000"><small>만원</small><em class="amount-preview" data-amount-preview-for="loanPlan">-</em></label>
+          <label><span>기타비용 <b class="label-hint">(등기·법무사·이사비 등)</b></span><input id="extraCost" type="number" min="0" step="100"><small>만원</small><em class="amount-preview" data-amount-preview-for="extraCost">-</em></label>
         </div>
         <div class="cost-result">
           <span>필요 현금 예상액</span>
