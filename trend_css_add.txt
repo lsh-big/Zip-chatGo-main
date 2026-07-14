@@ -1,0 +1,101 @@
+/* trend.css 맨 아래 추가 */
+
+.link-card,
+.link-panel,
+.issue-card-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.link-card {
+  display: block;
+  position: relative;
+}
+
+.card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1E88FF;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .25s ease;
+}
+
+.link-card:hover .card-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.link-panel {
+  display: flex;
+}
+
+.link-panel:hover {
+  transform: translateY(-5px);
+}
+
+.issue-card-link {
+  display: block;
+  padding: 30px;
+  border-radius: 26px;
+  background: white;
+  border: 1px solid rgba(226, 232, 240, .9);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, .07);
+  transition: .28s ease;
+}
+
+.issue-card-link:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, .12);
+}
+
+.issue-card-link > i {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(30, 136, 255, .13), rgba(23, 212, 179, .16));
+  color: #1E88FF;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.issue-card-link h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  color: #0F172A;
+}
+
+.issue-card-link p {
+  color: #64748B;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.issue-card-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1E88FF;
+}
+
+@media (max-width: 768px) {
+  .link-panel {
+    display: block;
+  }
+
+  .card-more {
+    opacity: 1;
+    transform: none;
+  }
+}

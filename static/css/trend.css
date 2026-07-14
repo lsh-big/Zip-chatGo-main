@@ -1,6 +1,6 @@
 /* ===========================
    trend.css
-   집찾GO 시장동향 페이지
+   집찾GO 부동산 분석 페이지
 =========================== */
 
 body {
@@ -15,7 +15,7 @@ body {
    Header - 메인화면과 동일
 =========================== */
 
-.main-header {
+ .main-header {
   position: fixed;
   top: 18px;
   left: 50%;
@@ -42,7 +42,7 @@ body {
 }
 
 .logo img {
-  height: 100px;
+  height: 42px;
   display: block;
 }
 
@@ -320,6 +320,12 @@ body {
   border-radius: 30px;
   background: rgba(255,255,255,.82);
   box-shadow: 0 18px 45px rgba(17,45,78,.08);
+  transition: .28s ease;
+}
+
+.trend-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px rgba(30,136,255,.16);
 }
 
 .panel-label {
@@ -351,6 +357,71 @@ body {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.ai-panel-head {
+  display: grid;
+  gap: 4px;
+}
+
+.ai-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ai-metric-strip span {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #f8fbff, #eef7ff);
+  border: 1px solid rgba(226, 232, 240, .9);
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-areas:
+    "icon label"
+    "icon value"
+    "icon rate";
+  column-gap: 10px;
+  align-items: center;
+}
+
+.ai-metric-strip i {
+  grid-area: icon;
+  width: 34px;
+  height: 34px;
+  border-radius: 13px;
+  background: rgba(30,136,255,.12);
+  color: #1E88FF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.ai-metric-strip em {
+  grid-area: label;
+  color: #64748b;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ai-metric-strip strong {
+  grid-area: value;
+  min-width: 0;
+  color: #172033;
+  font-size: 18px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-metric-strip b {
+  grid-area: rate;
+  color: #1E88FF;
+  font-size: 13px;
 }
 
 .ai-point-list {
@@ -554,6 +625,13 @@ body {
     line-height: 1.45;
   }
 
+  .card-more,
+  .region-more,
+  .issue-card-link span {
+    opacity: 1;
+    transform: none;
+  }
+
   .trend-content {
     grid-template-columns: 1fr;
   }
@@ -561,6 +639,10 @@ body {
   .trend-panel {
     padding: 22px;
     border-radius: 24px;
+  }
+
+  .ai-metric-strip {
+    grid-template-columns: 1fr;
   }
 
   .trend-panel h2,
@@ -581,6 +663,25 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 430px) {
+  .trend-hero h1 {
+    font-size: 30px;
+  }
+
+  .trend-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-metric-strip strong {
+    white-space: normal;
+  }
+
+  .issue-feature-list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
 /* ===========================
    Footer
 =========================== */
@@ -588,7 +689,7 @@ body {
 .trend-footer {
   width: min(1500px, 92%);
   margin: 0 auto 34px;
-  padding: 28px 30px 20px;
+  padding: 10px 23px 20px;
 
   border-radius: 32px;
   background: linear-gradient(135deg, #0F172A, #172033);
@@ -698,7 +799,7 @@ body {
   }
 
   .footer-brand img {
-    height: 46px;
+    height: 70px;
   }
 
   .footer-brand h2 {
@@ -737,4 +838,201 @@ body {
     padding-left: 0;
     border-left: 0;
   }
+}
+/* ==========================
+   클릭 가능한 카드 효과
+========================== */
+
+.link-card,
+.link-panel,
+.issue-card-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.link-card {
+  display: block;
+  position: relative;
+}
+
+.card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1E88FF;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .25s ease;
+}
+
+.link-card:hover .card-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.link-panel {
+  display: flex;
+}
+
+.link-panel:hover {
+  transform: translateY(-5px);
+}
+
+.issue-card-link {
+  display: block;
+  padding: 30px;
+  border-radius: 26px;
+  background: white;
+  border: 1px solid rgba(226, 232, 240, .9);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, .07);
+  transition: .28s ease;
+}
+
+.issue-card-link:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, .12);
+}
+
+.issue-card-link > i {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(30, 136, 255, .13), rgba(23, 212, 179, .16));
+  color: #1E88FF;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.issue-card-link h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  color: #0F172A;
+}
+
+.issue-card-link > strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(30, 136, 255, .1);
+  color: #0F4C81;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.issue-card-link p {
+  color: #64748B;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.issue-card-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1E88FF;
+}
+
+.issue-grid-single {
+  grid-template-columns: 1fr;
+}
+
+.issue-card-wide {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.issue-card-wide > i {
+  margin-bottom: 0;
+}
+
+.issue-feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+}
+
+.issue-feature-list li {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.issue-feature-list i {
+  color: #1E88FF;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .link-panel {
+    display: block;
+  }
+
+  .issue-card-wide {
+    grid-template-columns: 1fr;
+  }
+
+  .card-more {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ==========================
+   지역별 동향 링크 패널
+========================== */
+
+.region-flow-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: .3s ease;
+}
+
+.region-flow-link:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(30, 136, 255, .16);
+}
+
+.region-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: #1E88FF;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.region-more i {
+  transition: .25s;
+}
+
+.region-flow-link:hover .region-more i {
+  transform: translateX(4px);
 }
