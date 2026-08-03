@@ -5,6 +5,7 @@ const replies = $("#quickReplies");
 const typing = $("#typingIndicator");
 const conditions = {
 };
+const conversationHistory = [];
 let step = 0;
 let waiting = false;
 const stages = [ {
@@ -49,6 +50,7 @@ function addMessage(text, role = "assistant", extra = "") {
   article.innerHTML = role === "assistant" ? `<div class="message-avatar"><i class="ti ti-message-chatbot"></i></div><div class="message-content"><span class="message-name">집찾GO AI</span><div class="message-bubble">${escapeHtml(text)}</div>${extra}</div>` : `<div class="message-content"><div class="message-bubble">${escapeHtml(text)}</div></div>`;
   messages.appendChild(article);
   messages.scrollTop = messages.scrollHeight;
+  conversationHistory.push({ role, content: String(text) });
 }
 function escapeHtml(text) {
   return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -61,19 +63,62 @@ function askCurrentStage() {
   replies.querySelectorAll("button").forEach(button => button.addEventListener("click", () => sendUserMessage(button.textContent)));
   updateProgress();
 }
-function sendUserMessage(text) {
+async function sendUserMessage(text) {
   if (!text.trim() || waiting) return;
   addMessage(text.trim(), "user");
   replies.innerHTML = "";
-  conditions[stages[step].key] = text.trim();
+
+  const stageKey = stages[step]?.key || "complete";
+  conditions[stageKey] = text.trim();
   step += 1;
   updateConditions();
+
   waiting = true;
   typing.hidden = false;
   messages.scrollTop = messages.scrollHeight;
-  setTimeout(() => {
-    typing.hidden = true; waiting = false; askCurrentStage();
-  }, 650);
+
+  try {
+    const payload = {
+      message: text.trim(),
+      history: conversationHistory,
+      conditions,
+      stage: stageKey
+    };
+
+    const response = await fetch("/api/chat/assistant", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+
+    if (!response.ok || !data?.ok) {
+      throw new Error(data?.message || "AI 응답을 받지 못했습니다.");
+    }
+
+    typing.hidden = true;
+    waiting = false;
+
+    if (data.completed) {
+      showResult(data.summary || "");
+      return;
+    }
+
+    addMessage(data.reply || "질문을 다시 정리해볼게요.");
+    const nextReplies = Array.isArray(data.quickReplies) && data.quickReplies.length
+      ? data.quickReplies
+      : (stages[Math.min(step, stages.length - 1)]?.replies || []);
+
+    replies.innerHTML = nextReplies.map(value => `<button type="button">${escapeHtml(value)}</button>`).join("");
+    replies.querySelectorAll("button").forEach(button => button.addEventListener("click", () => sendUserMessage(button.textContent)));
+    updateProgress();
+    $("#chatSubTitle").textContent = "실제 AI가 대화를 이어가고 있습니다.";
+  } catch (error) {
+    console.error(error);
+    typing.hidden = true;
+    waiting = false;
+    addMessage("잠시 연결이 어려워졌어요. 잠시 후 다시 시도해 주세요.");
+  }
 }
 function updateProgress() {
   const percent = Math.round(step / stages.length * 100);
@@ -116,13 +161,16 @@ function showResult() {
 function resetChat() {
   step = 0;
   waiting = false;
+  conversationHistory.length = 0;
   Object.keys(conditions).forEach(key => delete conditions[key]);
   messages.innerHTML = "";
   replies.innerHTML = "";
   updateConditions();
   $("#chatSubTitle").textContent = "편하게 이야기하면 AI가 조건을 정리해 드려요.";
   addMessage("안녕하세요! 저는 집찾GO AI예요. 정해진 조건을 입력하는 대신, 대화를 나누며 나에게 맞는 집을 함께 찾아볼게요.");
-  setTimeout(askCurrentStage, 350);
+  setTimeout(() => {
+    addMessage("원하는 집의 조건을 한 줄로 알려주세요. 예산, 지역, 출퇴근, 가족 구성 중 하나만 말씀해도 좋아요.");
+  }, 350);
 }
 $("#chatForm").addEventListener("submit", event => {
   event.preventDefault(); const text = input.value; input.value = ""; sendUserMessage(text);

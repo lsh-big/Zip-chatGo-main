@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
+import { XMLParser } from 'fast-xml-parser';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { XMLParser } from 'fast-xml-parser';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,6 +12,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const MOLIT_SERVICE_KEY = process.env.MOLIT_SERVICE_KEY || '';
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const DEFAULT_LAWD_CD = process.env.DEFAULT_LAWD_CD || '41117';
 const DEFAULT_DEAL_YMD = process.env.DEFAULT_DEAL_YMD || getPreviousMonthYmd();
 
@@ -45,6 +47,68 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(projectRoot));
+
+app.post('/api/chat/assistant', async (req, res) => {
+  try {
+    const { message = '', history = [], conditions = {}, stage = '' } = req.body || {};
+    const content = String(message || '').trim();
+
+    if (!content) {
+      return res.json({ ok: true, reply: '원하는 집 조건을 한 줄로 말씀해 주세요. 예산, 지역, 출퇴근 여부를 알려주시면 바로 정리해드릴게요.', quickReplies: ['예산 8억원 이하', '강남역 40분 이내', '아이 있는 집', '조용한 동네'], completed: false });
+    }
+
+    if (!OPENAI_API_KEY) {
+      return res.json(getFallbackAiResponse({ message: content, conditions, stage }));
+    }
+
+    const systemPrompt = `당신은 집찾GO의 한국어 부동산 AI 어시스턴트입니다. 사용자가 집 찾기 대화를 나누고 있으니, 대화를 자연스럽게 이어가고 조건을 정리해 주세요.
+- 한 번에 하나의 질문만 하되, 답변은 짧고 친절하게 작성합니다.
+- 사용자의 예산, 지역, 출퇴근, 생활 조건, 가족 구성을 반영해 추천 방향을 제시합니다.
+- 필요하면 다음 질문을 제안하는 형식으로 대답하세요.
+- 반드시 JSON 객체만 출력하세요. 형식: {"reply":"...", "quickReplies":["..."], "completed":false}`;
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: OPENAI_MODEL,
+        temperature: 0.7,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: JSON.stringify({ message: content, stage, conditions, history: history.slice(-8) }) }
+        ]
+      })
+    });
+
+    const payload = await response.json();
+    if (!response.ok) {
+      throw new Error(payload.error?.message || 'OpenAI API 호출 실패');
+    }
+
+    const contentText = payload.choices?.[0]?.message?.content || '{}';
+    let parsed;
+    try {
+      parsed = JSON.parse(contentText);
+    } catch {
+      parsed = { reply: contentText };
+    }
+
+    return res.json({
+      ok: true,
+      reply: parsed.reply || '조건을 더 구체적으로 알려주시면 더 잘 맞춰드릴게요.',
+      quickReplies: Array.isArray(parsed.quickReplies) ? parsed.quickReplies : [],
+      completed: Boolean(parsed.completed),
+      summary: parsed.summary || ''
+    });
+  } catch (error) {
+    console.error('AI 챗봇 호출 실패:', error);
+    return res.json(getFallbackAiResponse({ message: req.body?.message || '', conditions: req.body?.conditions || {}, stage: req.body?.stage || '' }));
+  }
+});
 
 app.get('/api/market/health', (req, res) => {
   res.json({
@@ -216,6 +280,39 @@ function buildSummary({ lawdCd, dealYmd, prevYmd, tradeNow, tradePrev, rentNow, 
     jeonseText: makeJeonseText(jeonseStatus, rentRate, rentDepositNow, rentNow.length),
     volumeText: makeVolumeText(volumeStatus, volumeRate, volumeNow, volumePrev),
     aiText: makeAiText(saleStatus, jeonseStatus, volumeStatus, hotRegion)
+  };
+}
+
+function getFallbackAiResponse({ message, conditions = {}, stage = '' }) {
+  const labels = {
+    need: '가장 중요한 조건',
+    budget: '예산',
+    region: '희망 지역',
+    commute: '출퇴근',
+    household: '생활 조건'
+  };
+
+  const knownConditions = Object.entries(conditions)
+    .map(([key, value]) => `${labels[key] || key}: ${value}`)
+    .join(' · ');
+
+  const baseReply = knownConditions
+    ? `지금까지 정리한 조건을 보면 ${knownConditions}가 보입니다. 이 방향을 기준으로 더 구체적인 선호도를 알려주시면 추천 폭을 좁혀드릴게요.`
+    : '집 찾기를 시작해볼게요. 예산, 지역, 출퇴근, 가족 구성 중 가장 중요한 한 가지만 알려주세요.';
+
+  const quickReplies = stage === 'budget'
+    ? ['전세 3억원 안팎', '보증금 1억, 월세 100만원', '매매 8억원 이하']
+    : stage === 'region'
+      ? ['강남·송파 쪽', '마포·서대문 쪽', '성동·광진 쪽']
+      : stage === 'commute'
+        ? ['강남역까지 40분', '여의도까지 30분', '광화문까지 40분']
+        : ['아이 있는 집', '혼자 거주', '역세권 선호'];
+
+  return {
+    ok: true,
+    reply: baseReply,
+    quickReplies,
+    completed: false
   };
 }
 
