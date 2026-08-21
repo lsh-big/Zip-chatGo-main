@@ -1,0 +1,1066 @@
+/* ===========================
+   Map Page Layout
+=========================== */
+
+body {
+  background: var(--light);
+  overflow: hidden;
+}
+
+main {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: calc(100vh - 60px);
+}
+
+aside {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  z-index: 10;
+
+  width: 320px;
+  max-height: 100%;
+
+  background: rgba(255, 255, 255, 0.92);
+  border-right: 1px solid rgba(30, 136, 255, 0.12);
+  overflow-y: auto;
+  box-shadow: 10px 0 30px rgba(17, 45, 78, 0.08);
+}
+
+#map {
+  grid-area: 1 / 1;
+  z-index: 1;
+
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===========================
+   Map Header
+=========================== */
+
+header {
+  position: relative;
+  z-index: 20;
+
+  height: 60px;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+
+  background: var(--white);
+  border-bottom: 1px solid rgba(30, 136, 255, 0.12);
+  box-shadow: 0 6px 20px rgba(17, 45, 78, 0.06);
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* ===========================
+   Search / Filter
+=========================== */
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 13px 14px;
+
+  border: 1px solid rgba(30, 136, 255, 0.18);
+  border-radius: 14px;
+
+  font-size: 14px;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(30, 136, 255, 0.12);
+}
+
+.search-box button {
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--gradient-main);
+  color: var(--white);
+  font-weight: 900;
+
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(30, 136, 255, 0.22);
+}
+
+.filter-box {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.filter-box select {
+  flex: 1;
+  padding: 11px 12px;
+
+  border: 1px solid rgba(30, 136, 255, 0.16);
+  border-radius: 14px;
+
+  background: var(--white);
+  color: var(--text);
+  font-weight: 700;
+  outline: none;
+}
+
+/* ===========================
+   Result List
+=========================== */
+
+.result-header {
+  padding: 13px 16px;
+
+  border-top: 1px solid rgba(30, 136, 255, 0.1);
+  border-bottom: 1px solid rgba(30, 136, 255, 0.1);
+
+  background: linear-gradient(
+    135deg,
+    rgba(30, 136, 255, 0.08),
+    rgba(23, 212, 179, 0.08)
+  );
+
+  color: var(--text);
+  font-weight: 800;
+}
+
+.result-header strong {
+  color: var(--primary);
+}
+
+.property-list {
+  padding: 8px;
+}
+
+.property-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+
+  border-radius: 18px;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.property-card:hover {
+  background: rgba(30, 136, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.property-card img {
+  width: 88px;
+  height: 72px;
+
+  object-fit: cover;
+  flex-shrink: 0;
+
+  border-radius: 14px;
+  background: #eef2f7;
+}
+
+.property-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.property-title {
+  margin-bottom: 4px;
+
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 900;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-price {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.property-meta {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ===========================
+   Property Cluster Marker
+   개별 물건 밀집 시 표시
+=========================== */
+
+.cluster-marker {
+  position: relative;
+  isolation: isolate;
+  width: 62px;
+  height: 60px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: 17px;
+
+  color: var(--white);
+
+  filter:
+    drop-shadow(0 2px 3px rgba(17, 45, 78, 0.16))
+    drop-shadow(0 7px 9px rgba(30, 136, 255, 0.2));
+  cursor: pointer;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.cluster-marker-shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cluster-marker-shape > path:first-child {
+  fill: var(--primary);
+}
+
+.cluster-marker-roof-highlight {
+  fill: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.cluster-marker:hover {
+  filter:
+    drop-shadow(0 2px 3px rgba(17, 45, 78, 0.18))
+    drop-shadow(0 8px 11px rgba(30, 136, 255, 0.28));
+  transform: scale(1.04);
+}
+
+.cluster-count {
+  position: relative;
+  z-index: 1;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+}
+
+.cluster-label {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.3px;
+}
+
+.cluster-size {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ===========================
+   Region Marker
+   시도 / 시군구 / 동 공통
+=========================== */
+
+.region-marker {
+  min-width: 88px;
+  padding: 8px 12px 9px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--primary);
+  border-radius: 19px;
+
+  background: var(--white);
+  color: var(--text);
+
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.16),
+    0 1px 3px rgba(30, 136, 255, 0.12);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.region-marker:hover {
+  transform: translateY(-2px);
+  background: #f7fbff;
+  box-shadow:
+    0 8px 20px rgba(30, 136, 255, 0.22),
+    0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+/* 시도 단위 */
+
+.region-marker.sido {
+  min-width: 100px;
+}
+
+/* 시군구 단위 */
+
+.region-marker.sigungu {
+  min-width: 108px;
+}
+
+/* 동 단위 */
+
+.region-marker.dong {
+  min-width: 84px;
+}
+
+/* 지역명 */
+
+.region-name {
+  max-width: 140px;
+  margin-bottom: 5px;
+
+  color: #52627a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 매 + 가격 */
+
+.region-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+
+  margin-top: 0;
+  line-height: 1;
+}
+
+.region-price .deal-type {
+  color: #555555;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.region-price .deal-price {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* 기존 코드에 건수가 남아 있어도 숨김 */
+
+.region-count {
+  display: block;
+  margin-top: 5px;
+
+  color: #7a8799;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ===========================
+   Individual Property Marker
+=========================== */
+
+.property-marker {
+  position: relative;
+  isolation: isolate;
+  width: 62px;
+  height: 58px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: 18px;
+
+  color: var(--white);
+
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+
+  filter:
+    drop-shadow(0 2px 3px rgba(17, 45, 78, 0.16))
+    drop-shadow(0 7px 9px rgba(30, 136, 255, 0.2));
+  transition: filter 150ms ease;
+}
+
+.property-marker:hover {
+  filter:
+    drop-shadow(0 2px 3px rgba(17, 45, 78, 0.18))
+    drop-shadow(0 8px 11px rgba(30, 136, 255, 0.28));
+}
+
+.property-marker-shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.property-marker-shape > path:first-child {
+  fill: var(--primary);
+}
+
+.property-marker-roof-highlight {
+  fill: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.property-area {
+  position: relative;
+  z-index: 1;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+}
+
+.property-marker-price {
+  margin-top: 3px;
+
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+
+  position: relative;
+  z-index: 1;
+
+  color: var(--white);
+  line-height: 1;
+}
+
+.property-marker-price .deal-type {
+  display: none;
+
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.property-marker-price .deal-price {
+  display: inline-block;
+
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.35px;
+}
+
+/* 기존 price-marker를 다른 코드에서 사용할 경우 */
+
+.price-marker {
+  padding: 7px 13px;
+
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+
+  background: var(--gradient-main);
+  color: var(--white);
+
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+
+  box-shadow: 0 8px 18px rgba(30, 136, 255, 0.28);
+}
+
+/* ===========================
+   Notice
+=========================== */
+
+.notice {
+  margin: 8px;
+  padding: 11px 13px;
+
+  border-radius: 14px;
+  background: rgba(30, 136, 255, 0.08);
+
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ===========================
+   POI Category Controls
+=========================== */
+
+.poi-controls {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: end;
+  z-index: 12;
+
+  margin: 0 16px 0 0;
+  padding: 10px;
+
+  border: 1px solid rgba(30, 136, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 28px rgba(17, 45, 78, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.poi-controls-title {
+  margin-bottom: 8px;
+
+  color: #52627a;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.poi-toggle-list {
+  display: grid;
+  grid-template-columns: 58px;
+  gap: 7px;
+}
+
+.poi-toggle {
+  --poi-color: #52627a;
+  --poi-soft: #eef2f7;
+
+  min-height: 64px;
+  padding: 7px 5px 6px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #f8fafc;
+  color: #66758a;
+  cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.poi-toggle:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--poi-color) 24%, transparent);
+  background: var(--poi-soft);
+}
+
+.poi-toggle:focus-visible {
+  outline: 3px solid rgba(30, 136, 255, 0.2);
+  outline-offset: 2px;
+}
+
+.poi-toggle[aria-pressed="true"] {
+  transform: translateY(1px);
+  border-color: color-mix(in srgb, var(--poi-color) 38%, transparent);
+  background: var(--poi-soft);
+  color: var(--poi-color);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--poi-color) 14%, transparent),
+    0 4px 10px color-mix(in srgb, var(--poi-color) 14%, transparent);
+}
+
+.poi-toggle.public {
+  --poi-color: #7a6fb5;
+  --poi-soft: #eeeafb;
+}
+
+.poi-toggle.education {
+  --poi-color: #44896f;
+  --poi-soft: #e3f4ed;
+}
+
+.poi-toggle.transport {
+  --poi-color: #397dae;
+  --poi-soft: #e2f1fa;
+}
+
+.poi-toggle.medical {
+  --poi-color: #c46978;
+  --poi-soft: #f9e8eb;
+}
+
+.poi-toggle.brokerage {
+  --poi-color: #b86f0b;
+  --poi-soft: #fff1ca;
+}
+
+.poi-toggle-icon {
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+  background: var(--poi-soft);
+  color: var(--poi-color);
+}
+
+.poi-toggle-icon svg {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.poi-toggle-label {
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ===========================
+   POI Markers
+=========================== */
+
+.poi-marker {
+  --poi-color: #397dae;
+  --poi-soft: #e2f1fa;
+
+  position: relative;
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--poi-color);
+  border-radius: 50%;
+  background: var(--poi-soft);
+  color: var(--poi-color);
+  box-shadow:
+    0 5px 14px rgba(17, 45, 78, 0.2),
+    0 1px 3px rgba(17, 45, 78, 0.14);
+
+  cursor: pointer;
+}
+
+.poi-marker-icon {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.poi-marker.public {
+  --poi-color: #7a6fb5;
+  --poi-soft: #eeeafb;
+}
+
+.poi-marker.education {
+  --poi-color: #44896f;
+  --poi-soft: #e3f4ed;
+}
+
+.poi-marker.transport {
+  --poi-color: #397dae;
+  --poi-soft: #e2f1fa;
+}
+
+.poi-marker.medical {
+  --poi-color: #c46978;
+  --poi-soft: #f9e8eb;
+}
+
+.poi-marker.police {
+  --poi-color: #a94732;
+  --poi-soft: #f8e5df;
+}
+
+.poi-marker.early-education {
+  --poi-color: #a97b16;
+  --poi-soft: #fff1bd;
+}
+
+.poi-marker.mixed {
+  --poi-color: #596b82;
+  --poi-soft: #edf2f7;
+}
+
+/* 부동산 중개업소 전용 간판 마커 */
+
+.brokerage-marker {
+  --poi-color: #b86f0b;
+
+  position: relative;
+  width: 42px;
+  height: 48px;
+
+  cursor: pointer;
+  filter:
+    drop-shadow(0 2px 3px rgba(84, 52, 8, 0.2))
+    drop-shadow(0 8px 12px rgba(184, 111, 11, 0.28));
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+.brokerage-marker:hover {
+  filter:
+    drop-shadow(0 3px 4px rgba(84, 52, 8, 0.24))
+    drop-shadow(0 10px 15px rgba(184, 111, 11, 0.36));
+  transform: translateY(-2px);
+}
+
+.brokerage-marker-shape {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brokerage-marker-house {
+  fill: #f2aa1c;
+}
+
+.brokerage-marker-roof {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+.brokerage-marker-sign {
+  position: absolute;
+  top: 19px;
+  left: 7px;
+
+  width: 28px;
+  height: 16px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 5px;
+  background: #fffaf0;
+  color: #5c3a07;
+  box-shadow: 0 2px 5px rgba(91, 57, 7, 0.2);
+
+  font-size: 10px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.brokerage-marker .poi-marker-badge {
+  top: -4px;
+  right: -7px;
+  background: #7b4906;
+}
+
+.poi-marker-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--poi-color);
+  color: #fff;
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* ===========================
+   POI Information Popup
+=========================== */
+
+.poi-info-popup {
+  width: 260px;
+
+  border: 1px solid rgba(30, 136, 255, 0.11);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 32px rgba(17, 45, 78, 0.22);
+  overflow: hidden;
+
+  transform: translate(-50%, calc(-100% - var(--poi-popup-offset, 22px)));
+}
+
+.poi-info-accent {
+  height: 5px;
+  background: var(--poi-color, var(--primary));
+}
+
+.poi-info-body {
+  padding: 14px 15px 13px;
+}
+
+.poi-info-category {
+  margin-bottom: 6px;
+
+  color: var(--poi-color, var(--primary));
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.poi-info-name {
+  margin-bottom: 7px;
+
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.poi-info-address {
+  min-height: 36px;
+
+  color: #65748a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.poi-info-brokerage {
+  margin-top: 10px;
+  padding: 9px 10px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--poi-color) 8%, #fff);
+}
+
+.poi-info-brokerage-row {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.poi-info-brokerage-row.is-wide {
+  grid-column: 1 / -1;
+}
+
+.poi-info-brokerage-row span {
+  color: #8490a1;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.poi-info-brokerage-row strong {
+  color: #455268;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.poi-info-brokerage-row .poi-info-status {
+  width: fit-content;
+  color: #a35f09;
+}
+
+.poi-info-brokerage-row .poi-info-status.is-open {
+  color: #288260;
+}
+
+.poi-info-phone {
+  width: fit-content;
+  margin-top: 9px;
+  padding: 6px 9px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--poi-color) 10%, #fff);
+  color: var(--poi-color);
+
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.poi-info-phone svg {
+  width: 14px;
+  height: 14px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.poi-info-routes {
+  margin-top: 11px;
+}
+
+.poi-info-routes-label {
+  margin-bottom: 6px;
+
+  color: #65748a;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.poi-info-route-list {
+  max-height: 92px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 5px;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--poi-color) 35%, transparent) transparent;
+}
+
+.poi-info-route {
+  padding: 5px 8px;
+
+  border: 1px solid color-mix(in srgb, var(--poi-color) 30%, #fff);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--poi-color) 10%, #fff);
+  color: var(--poi-color);
+
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.poi-info-nav {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid #edf1f5;
+}
+
+.poi-info-nav button {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(30, 136, 255, 0.12);
+  border-radius: 10px;
+  background: #f5f8fb;
+  color: #52627a;
+
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.poi-info-nav button:hover {
+  border-color: rgba(30, 136, 255, 0.25);
+  background: #edf6ff;
+  color: var(--primary);
+}
+
+.poi-info-page {
+  color: #7a8799;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .poi-controls {
+    align-self: center;
+    justify-self: end;
+
+    margin: 0 10px 0 0;
+    padding: 8px 10px;
+  }
+
+  .poi-toggle-list {
+    grid-template-columns: 56px;
+  }
+
+  .poi-toggle {
+    min-height: 58px;
+  }
+}
